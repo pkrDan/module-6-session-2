@@ -210,6 +210,10 @@
   /// @unit $ 000s p.a.
   input hoverheadassumptions.rent_1 = [491]
 
+  /// @label Rent % of revenue
+  /// @unit %
+  input hoverheadassumptions.rent_pct_rev_1 = [0.02]
+
   /// @label Legals and professional
   /// @unit $ 000s p.a.
   input hoverheadassumptions.legals_professional_1 = [40]

@@ -144,9 +144,17 @@
     /// @unit $ 000s
     calc[n] contingency = {{hoverheadassumptions.contingency_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
 
+    /// @label Rent fixed
+    /// @unit $ 000s
+    calc[n] rent_fixed = {{hoverheadassumptions.rent_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
+
+    /// @label Rent variable
+    /// @unit $ 000s
+    calc[n] rent_variable = {{revenue[n]}}*{{hoverheadassumptions.rent_pct_rev_1}}*{{op_prd_flag[n]}}
+
     /// @label Rent
     /// @unit $ 000s
-    calc[n] rent = {{hoverheadassumptions.rent_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
+    calc[n] rent = {{rent_fixed[n]}}+{{rent_variable[n]}}
 
     /// @label Legals and professional
     /// @unit $ 000s
