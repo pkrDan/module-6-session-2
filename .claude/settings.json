@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cellori *)",
+      "Bash(grep *)",
+      "Bash(git *)",
+      "Bash(awk *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(wc *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(find *)",
+      "Bash(echo *)",
+      "Bash(sort *)",
+      "Bash(mkdir *)",
+      "Bash(pwd)",
+      "Agent"
+    ]
+  }
+}

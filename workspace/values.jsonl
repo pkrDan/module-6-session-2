@@ -1,0 +1,278 @@
+{"id":"Check!F10","value":["[range start]","",0,0,0,"","","","","[range end]"]}
+{"id":"epc_base_cost","value":"epc_base_cost (183 values): [0]: 0, [45]: 6585.3659, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 30000, sum: 300000, avg: 7142.8571"}
+{"id":"epc_contingency","value":"epc_contingency (183 values): [0]: 0, [45]: 329.2683, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1500, sum: 15000, avg: 357.1429"}
+{"id":"spv_cst_dur_const","value":"spv_cst_dur_const (183 values): [0]: 0, [45]: 100, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 100, sum: 4200, avg: 100"}
+{"id":"hinsurance.cst","value":"hinsurance.cst (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 850, sum: 850, avg: 850"}
+{"id":"devcst","value":"devcst (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 2200, sum: 2200, avg: 2200"}
+{"id":"development_fee","value":"development_fee (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 0, sum: 0"}
+{"id":"o_m_mob","value":"o_m_mob (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 650, sum: 650, avg: 650"}
+{"id":"pwa_capex","value":"pwa_capex (183 values): [0]: 0, [45]: 1833.3333, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1833.3333, sum: 22000, avg: 1833.3333"}
+{"id":"pos","value":"pos (183 values): [0]: 0, [45]: 8847.9675, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 31600, sum: 344900, avg: 8020.9302"}
+{"id":"const_cst","value":"const_cst (183 values): [0]: 0, [45]: -8847.9675, [91]: 0, [137]: 0, [182]: 0 | Stats: min: -31600, max: 0, sum: -344900, avg: -8020.9302"}
+{"id":"sum_pos","value":344900}
+{"id":"shcap_redemption_pos","value":"shcap_redemption_pos (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 108477.8535, sum: 108477.8535, avg: 108477.8535"}
+{"id":"shcap_redemption","value":"shcap_redemption (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: -108477.8535, max: 0, sum: -108477.8535, avg: -108477.8535"}
+{"id":"shcap_bal_beg","value":"shcap_bal_beg (183 values): [0]: 0, [45]: 101405.9109, [91]: 108477.8535, [137]: 108477.8535, [182]: 0 | Stats: min: 0, max: 108477.8535, sum: 1.33e+7, avg: 93568.1495"}
+{"id":"shcap_bal","value":"shcap_bal (183 values): [0]: 0, [45]: 103700.428, [91]: 108477.8535, [137]: 108477.8535, [182]: 0 | Stats: min: 0, max: 108477.8535, sum: 1.33e+7, avg: 93568.1495"}
+{"id":"hretearnings.bal_beg","value":"hretearnings.bal_beg (183 values): [0]: 0, [45]: 33116.1555, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 41286.8254, sum: 777356.9458, avg: 16194.9364"}
+{"id":"hretearnings.bal","value":"hretearnings.bal (183 values): [0]: 0, [45]: 35869.316, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 41286.8254, sum: 777356.9458, avg: 16194.9364"}
+{"id":"cshbal_beg","value":"cshbal_beg (183 values): [0]: 0, [45]: -0, [91]: 21792.1603, [137]: 64813.1887, [182]: 0 | Stats: min: -0, max: 101643.6727, sum: 2.25e+6, avg: 21181.6247"}
+{"id":"cshbal","value":"cshbal (183 values): [0]: 0, [45]: -0, [91]: 22072.7473, [137]: 68452.394, [182]: 0 | Stats: min: -0, max: 101643.6727, sum: 2.25e+6, avg: 21181.6247"}
+{"id":"earnings_avail_dividend","value":"earnings_avail_dividend (183 values): [0]: 0, [45]: 35869.316, [91]: 4263.6677, [137]: 5052.4734, [182]: 0 | Stats: min: 0, max: 42232.3254, sum: 1.19e+6, avg: 9287.8056"}
+{"id":"csh_avail","value":"csh_avail (183 values): [0]: 0, [45]: 0, [91]: 26336.415, [137]: 73504.8674, [182]: 0 | Stats: min: 0, max: 107304.4208, sum: 2.66e+6, avg: 26304.3009"}
+{"id":"pd_pos","value":"pd_pos (183 values): [0]: 0, [45]: 0, [91]: 4263.6677, [137]: 5052.4734, [182]: 0 | Stats: min: 0, max: 5863.1963, sum: 411482.1716, avg: 4074.0809"}
+{"id":"dividends_paid","value":"dividends_paid (183 values): [0]: 0, [45]: 0, [91]: -4263.6677, [137]: -5052.4734, [182]: 0 | Stats: min: -5863.1963, max: 0, sum: -411482.1716, avg: -4074.0809"}
+{"id":"fct","value":"fct (183 values): [0]: 1, [45]: 1.0769, [91]: 1.413, [137]: 1.9003, [182]: 2.4933 | Stats: min: 1, max: 2.4933, sum: 277.8351, avg: 1.5182"}
+{"id":"financed","value":"financed (183 values): [0]: 0, [45]: 7033.2569, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 31807.7857, sum: 332511.1903, avg: 7732.8184"}
+{"id":"tot_financed","value":332511.190284}
+{"id":"eq_pro_rata_drwdn","value":"eq_pro_rata_drwdn (183 values): [0]: 0, [45]: 2294.5171, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 10376.9149, sum: 108477.8535, avg: 2522.7408"}
+{"id":"drwdn_dur_const","value":"drwdn_dur_const (183 values): [0]: 0, [45]: 2294.5171, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 10376.9149, sum: 108477.8535, avg: 2522.7408"}
+{"id":"all_rpmt_prd_intrt","value":0.04}
+{"id":"prd_disc_rt","value":"prd_disc_rt (183 values): [0]: 0.0034, [45]: 0.0034, [91]: 0.0102, [137]: 0.0101, [182]: 0.0102 | Stats: min: 0.0031, max: 0.0102, sum: 1.5319, avg: 0.0084"}
+{"id":"disc_fct","value":"disc_fct (183 values): [0]: 0, [45]: 0, [91]: 0.6413, [137]: 0.4032, [182]: 0.256 | Stats: min: 0, max: 1, sum: 74.3433, avg: 0.5466"}
+{"id":"pwa_rev_excluded_cfads_sizing","value":"pwa_rev_excluded_cfads_sizing (183 values): [0]: 0, [45]: 0, [91]: 2649.3259, [137]: 0, [182]: 0 | Stats: min: 0, max: 2924.3601, sum: 147545.9983, avg: 2459.1"}
+{"id":"cfads_sizing","value":"cfads_sizing (183 values): [0]: 0, [45]: 0, [91]: 6632.2507, [137]: 8691.6786, [182]: 0 | Stats: min: -0, max: 9371.1966, sum: 697886.5887, avg: 4984.9042"}
+{"id":"svc_target_rt","value":"svc_target_rt (183 values): [0]: 0, [45]: 0, [91]: 4737.3219, [137]: 0, [182]: 0 | Stats: min: 0, max: 5802.8925, sum: 325472.5621, avg: 4520.4523"}
+{"id":"debt_capacity","value":224033.336796}
+{"id":"leverage_1","value":0.673762}
+{"id":"leverage_2","value":0.673762}
+{"id":"senior_debt_drwdn","value":"senior_debt_drwdn (183 values): [0]: 0, [45]: 4738.7398, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 21430.8708, sum: 224033.3368, avg: 5210.0776"}
+{"id":"bal_beg","value":"bal_beg (183 values): [0]: 0, [45]: 209428.0433, [91]: 127903.7331, [137]: 0, [182]: 0 | Stats: min: 0, max: 224033.3368, sum: 1.50e+7, avg: 131906.1414"}
+{"id":"bal","value":"bal (183 values): [0]: 0, [45]: 214166.783, [91]: 124473.8716, [137]: 0, [182]: 0 | Stats: min: 0, max: 224033.3368, sum: 1.50e+7, avg: 131906.1414"}
+{"id":"hrpmtprdint.pos","value":"hrpmtprdint.pos (183 values): [0]: 0, [45]: 0, [91]: 1307.4604, [137]: 0, [182]: 0 | Stats: min: 0, max: 2260.5604, sum: 101439.2253, avg: 1408.8781"}
+{"id":"senior_debt_rpmt_prd_int","value":"senior_debt_rpmt_prd_int (183 values): [0]: 0, [45]: 0, [91]: -1307.4604, [137]: 0, [182]: 0 | Stats: min: -2260.5604, max: 0, sum: -101439.2253, avg: -1408.8781"}
+{"id":"hsculptedprincipalrpmt.pos","value":"hsculptedprincipalrpmt.pos (183 values): [0]: 0, [45]: 0, [91]: 3429.8615, [137]: 0, [182]: 0 | Stats: min: 0, max: 5574.2063, sum: 224033.3368, avg: 3111.5741"}
+{"id":"senior_debt_sculpted_rpmt","value":"senior_debt_sculpted_rpmt (183 values): [0]: 0, [45]: 0, [91]: -3429.8615, [137]: 0, [182]: 0 | Stats: min: -5574.2063, max: 0, sum: -224033.3368, avg: -3111.5741"}
+{"id":"upfront_fee","value":"upfront_fee (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 2600, sum: 2600, avg: 2600"}
+{"id":"undrawn","value":"undrawn (183 values): [0]: 260000, [45]: 50571.9567, [91]: 132096.2669, [137]: 260000, [182]: 260000 | Stats: min: 35966.6632, max: 260000, sum: 3.25e+7, avg: 177828.9611"}
+{"id":"commitment_fee","value":"commitment_fee (183 values): [0]: 0, [45]: 38.1046, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 193.0345, sum: 4358.1384, avg: 103.7652"}
+{"id":"all_intrt","value":0.045}
+{"id":"int_dur_const","value":"int_dur_const (183 values): [0]: 0, [45]: 811.5337, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 847.9928, sum: 19186.7168, avg: 456.8266"}
+{"id":"hfinancingcosts.pos","value":"hfinancingcosts.pos (183 values): [0]: 0, [45]: 849.6382, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 2600, sum: 26144.8552, avg: 608.0199"}
+{"id":"financing_costs","value":"financing_costs (183 values): [0]: 0, [45]: -849.6382, [91]: 0, [137]: 0, [182]: 0 | Stats: min: -2600, max: 0, sum: -26144.8552, avg: -608.0199"}
+{"id":"calc","value":"calc (183 values): [0]: 0, [45]: -2294.5171, [91]: 0, [137]: 0, [182]: 0 | Stats: min: -10376.9149, max: 0, sum: -108477.8535, avg: -2522.7408"}
+{"id":"ebitda","value":"ebitda (183 values): [0]: 0, [45]: 2753.1605, [91]: 9281.5766, [137]: 8762.9219, [182]: 0 | Stats: min: 0, max: 10245.1239, sum: 883966.252, avg: 6960.3642"}
+{"id":"ebit","value":"ebit (183 values): [0]: 0, [45]: 2753.1605, [91]: 5571.1281, [137]: 5052.4734, [182]: 0 | Stats: min: 0, max: 6534.6754, sum: 512921.3968, avg: 4038.7512"}
+{"id":"pft_before_tax","value":"pft_before_tax (183 values): [0]: 0, [45]: 2753.1605, [91]: 4263.6677, [137]: 5052.4734, [182]: 0 | Stats: min: 0, max: 5863.1963, sum: 411482.1716, avg: 3240.0171"}
+{"id":"pft_after_tax","value":"pft_after_tax (183 values): [0]: 0, [45]: 2753.1605, [91]: 4263.6677, [137]: 5052.4734, [182]: 0 | Stats: min: 0, max: 5863.1963, sum: 411482.1716, avg: 3240.0171"}
+{"id":"additions_ret_earnings","value":"additions_ret_earnings (183 values): [0]: 0, [45]: 2753.1605, [91]: 0, [137]: 0, [182]: 0 | Stats: min: -3123.7322, max: 3123.7322, sum: -0, avg: -0"}
+{"id":"hcfstatement.op_cashflow","value":"hcfstatement.op_cashflow (183 values): [0]: 0, [45]: 2664.3489, [91]: 9281.5766, [137]: 8691.6786, [182]: 0 | Stats: min: 0, max: 10245.1239, sum: 883966.252, avg: 6960.3642"}
+{"id":"hcfstatement.cashflow_avail_senior_debt","value":"hcfstatement.cashflow_avail_senior_debt (183 values): [0]: 0, [45]: 0, [91]: 9281.5766, [137]: 8691.6786, [182]: 0 | Stats: min: 0, max: 10245.1239, sum: 845432.5871, avg: 8370.6197"}
+{"id":"cf_avail_dsra","value":"cf_avail_dsra (183 values): [0]: 0, [45]: 0, [91]: 4544.2547, [137]: 8691.6786, [182]: 0 | Stats: min: 0, max: 9371.1966, sum: 519960.0251, avg: 5148.1191"}
+{"id":"cashflow_avail_shln","value":"cashflow_avail_shln (183 values): [0]: 0, [45]: 0, [91]: 4544.2547, [137]: 8691.6786, [182]: 0 | Stats: min: 0, max: 9371.1966, sum: 519960.0251, avg: 5148.1191"}
+{"id":"cashflow_avail_shcap_redemption","value":"cashflow_avail_shcap_redemption (183 values): [0]: 0, [45]: 0, [91]: 4544.2547, [137]: 8691.6786, [182]: 0 | Stats: min: 0, max: 9371.1966, sum: 519960.0251, avg: 5148.1191"}
+{"id":"cf_avail_divd","value":"cf_avail_divd (183 values): [0]: 0, [45]: 0, [91]: 4544.2547, [137]: 8691.6786, [182]: 0 | Stats: min: -99106.6569, max: 9316.3127, sum: 411482.1716, avg: 4074.0809"}
+{"id":"net_cash_flow","value":"net_cash_flow (183 values): [0]: 0, [45]: 0, [91]: 280.587, [137]: 3639.2053, [182]: 0 | Stats: min: -101643.6727, max: 3817.5392, sum: 0, avg: 0"}
+{"id":"non_cur_ast","value":"non_cur_ast (183 values): [0]: 0, [45]: 350983.3666, [91]: 207785.1189, [137]: 37104.4855, [182]: 0 | Stats: min: 0, max: 371044.8552, sum: 2.65e+7, avg: 186858.4656"}
+{"id":"current_assets","value":"current_assets (183 values): [0]: 0, [45]: 2927.7923, [91]: 26756.0665, [137]: 73507.7019, [182]: 0 | Stats: min: 0, max: 107013.2708, sum: 2.74e+6, avg: 21562.9169"}
+{"id":"total_assets","value":"total_assets (183 values): [0]: 0, [45]: 353911.1589, [91]: 234541.1854, [137]: 110612.1874, [182]: 0 | Stats: min: 0, max: 373972.6474, sum: 2.93e+7, avg: 204702.0459"}
+{"id":"tot_liab","value":"tot_liab (183 values): [0]: 0, [45]: 353911.1589, [91]: 234541.1854, [137]: 110612.1874, [182]: 0 | Stats: min: 0, max: 373972.6474, sum: 2.93e+7, avg: 204702.0459"}
+{"id":"summ_bs","value":0}
+{"id":"bs","value":"bs (391 values): [0]: 0, [97]: 0, [195]: , [293]: , [390]:  | Stats: min: 0, max: 0, sum: 0"}
+{"id":"bs_difference","value":"bs_difference (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 0, sum: 0"}
+{"id":"frst_dt_time_rulers_1","value":"01 Jan 26 "}
+{"id":"fin_yr_enddt_frst_mdl_prd_1","value":"31 Dec 26 "}
+{"id":"fin_yr_end_mo_num","value":12}
+{"id":"length_op_prd","value":3}
+{"id":"escalation_prd_end_mo","value":12}
+{"id":"fin_close_dt_2","value":"30 Jun 26 "}
+{"id":"constprd_length_2","value":42}
+{"id":"length_of_ppa","value":25}
+{"id":"extend_ppa_event_dly","value":0}
+{"id":"cntr_extension","value":0}
+{"id":"epc_cost_1","value":300000}
+{"id":"epc_spent_contg_1","value":0.05}
+{"id":"ann_spv_1","value":1200}
+{"id":"const_insurance_amt_1","value":850}
+{"id":"devcst_amt_1","value":2200}
+{"id":"dev_fee_amt_1","value":0}
+{"id":"o_m_mob_amt_1","value":650}
+{"id":"pwa_capex_amt_1","value":22000}
+{"id":"plnt_net_capacity_1","value":28.5}
+{"id":"plnt_thrpt_1","value":31}
+{"id":"plnt_avail_1","value":0.89}
+{"id":"ramp_up_strt_qtr_const_1","value":6}
+{"id":"ramp_up_duration_1","value":8}
+{"id":"cpi_rt_1","value":0.025}
+{"id":"gf_rt_real_1","value":70}
+{"id":"grdsls_rt_real_1","value":65}
+{"id":"ppa_cst_pct_1","value":0.05}
+{"id":"embbnft_rt_real_1","value":4}
+{"id":"recmtl_rt_real_1","value":100}
+{"id":"recovery_rate_1","value":0.02}
+{"id":"switch_0_off_1","value":1}
+{"id":"pwa_term_1","value":15}
+{"id":"agreed_ann_generation_1","value":150000}
+{"id":"prc_uplft_real_1","value":50}
+{"id":"apcres_rt_1","value":0.03}
+{"id":"apcres_cntrprc_real_1","value":150}
+{"id":"inactash_rt_1","value":0.2}
+{"id":"inactash_cntrprc_real_1","value":17}
+{"id":"o_m_fee_qtr_1","value":1280}
+{"id":"reimbcst_qtr_1","value":280}
+{"id":"epc_markup_reimbursables_1","value":0.15}
+{"id":"cntrdcnsm_1","value":1200}
+{"id":"hoverheadassumptions.rates_1","value":1000}
+{"id":"hoverheadassumptions.msa_1","value":675}
+{"id":"hoverheadassumptions.insurance_1","value":1500}
+{"id":"hoverheadassumptions.contingency_1","value":100}
+{"id":"hoverheadassumptions.rent_1","value":491}
+{"id":"hoverheadassumptions.legals_professional_1","value":40}
+{"id":"hoverheadassumptions.water_costs_1","value":35}
+{"id":"hoverheadassumptions.fuel_testing_1","value":30}
+{"id":"hoverheadassumptions.ea_permit_fee_1","value":29.77}
+{"id":"hoverheadassumptions.annual_audit_1","value":25}
+{"id":"hoverheadassumptions.opex_contg_1","value":25}
+{"id":"hoverheadassumptions.rnt_surface_water_drainage_1","value":6.55}
+{"id":"hoverheadassumptions.telephones_bnkchrg_1","value":6}
+{"id":"hoverheadassumptions.bank_charges_1","value":2.5}
+{"id":"ar_lag_2","value":1}
+{"id":"ap_lag_2","value":1}
+{"id":"eq_invst_prof_switch_1","value":2}
+{"id":"input_leverage_1","value":0.75}
+{"id":"sizing_method_1","value":1}
+{"id":"commitment_1","value":260000}
+{"id":"constprd_mrgn_1","value":0.025}
+{"id":"reference_rate_1","value":0.02}
+{"id":"day_count_basis_1","value":360}
+{"id":"commitment_fee_rt_1","value":0.00875}
+{"id":"upfront_fee_rt_1","value":0.01}
+{"id":"target_dscr_1","value":1.4}
+{"id":"rpmt_prd_mrgn_1","value":0.02}
+{"id":"loan_life_1","value":18}
+{"id":"include_pwa_rev_cfads_sizing_1","value":0}
+{"id":"useful_life_ast_1","value":25}
+{"id":"model_track_tolerance_level","value":0.001}
+{"id":"chk_tolerance_level","value":0.001}
+{"id":"months_in_year","value":12}
+{"id":"days_in_year","value":365}
+{"id":"hours_in_day","value":24}
+{"id":"num_prds_yr","value":4}
+{"id":"standard_monetary_unit","value":"$ 000s"}
+{"id":"usc__us","value":100}
+{"id":"gwh_to_kwh_conversion","value":1000000}
+{"id":"units_thousand","value":1000}
+{"id":"small_negative_val_irr","value":0}
+{"id":"input_row_template_relocation_macro_1","value":0}
+{"id":"cst","value":"cst (183 values): [0]: , [45]: 0.022, [91]: , [137]: , [182]:  | Stats: min: 0.022, max: 0.1, sum: 1, avg: 0.0238"}
+{"id":"dc","value":"dc (183 values): [0]: 0, [45]: -3889.1015, [91]: 0, [137]: 0, [182]: 0 | Stats: min: -21223.0851, max: 0, sum: -197888.4816, avg: -4602.0577"}
+{"id":"senior_debt_svc","value":"senior_debt_svc (183 values): [0]: 0, [45]: 0, [91]: 4737.3219, [137]: 0, [182]: 0 | Stats: min: 0, max: 5802.8925, sum: 325472.5621, avg: 4520.4523"}
+{"id":"senior_tot_cashflows","value":"senior_tot_cashflows (183 values): [0]: 0, [45]: -3889.1015, [91]: 4737.3219, [137]: 0, [182]: 0 | Stats: min: -21223.0851, max: 5802.8925, sum: 127584.0804, avg: 1109.4268"}
+{"id":"avg_cst_debt","value":0.045688}
+{"id":"n_3_mo_historic_dscr","value":"n_3_mo_historic_dscr (183 values): [0]: na, [45]: na, [91]: 1.9592, [137]: na, [182]: na | Stats: min: 1.4, max: 1.9792, sum: 134.8221, avg: 1.8725"}
+{"id":"min","value":1.4}
+{"id":"avg","value":1.872529}
+{"id":"restricted","value":"restricted (183 values): [0]: 0, [45]: 0, [91]: 9281.5766, [137]: 0, [182]: 0 | Stats: min: 0, max: 10245.1239, sum: 603207.5852, avg: 8377.8831"}
+{"id":"rolling_over_senior_debt_term","value":"rolling_over_senior_debt_term (183 values): [0]: 359873.5534, [45]: 418889.4915, [91]: 215402.403, [137]: 0, [182]: 0 | Stats: min: 0, max: 421733.4409, sum: 3.62e+7, avg: 304092.4391"}
+{"id":"rolling_llcr","value":"rolling_llcr (183 values): [0]: na, [45]: na, [91]: 1.7305, [137]: na, [182]: na | Stats: min: 1.4, max: 1.8825, sum: 123.3202, avg: 1.7128"}
+{"id":"minimum_llcr","value":1.4}
+{"id":"blended_returns","value":"blended_returns (183 values): [0]: 0, [45]: 0, [91]: 4263.6677, [137]: 5052.4734, [182]: 0 | Stats: min: 0, max: 111014.8693, sum: 519960.025, avg: 5148.1191"}
+{"id":"tot_cashflows","value":"tot_cashflows (183 values): [0]: 0, [45]: -2294.5171, [91]: 4263.6677, [137]: 5052.4734, [182]: 0 | Stats: min: -10376.9149, max: 111014.8693, sum: 411482.1716, avg: 2857.5151"}
+{"id":"blended","value":0.115283}
+{"id":"hcapitalizedfinancingcst.tot","value":26144.855165}
+{"id":"tot_cst","value":371044.855165}
+{"id":"hdeprfixedast.pos","value":"hdeprfixedast.pos (183 values): [0]: 0, [45]: 0, [91]: 3710.4486, [137]: 3710.4486, [182]: 0 | Stats: min: 0, max: 3710.4486, sum: 371044.8552, avg: 3710.4486"}
+{"id":"fixed_ast_depr","value":"fixed_ast_depr (183 values): [0]: 0, [45]: 0, [91]: -3710.4486, [137]: -3710.4486, [182]: 0 | Stats: min: -3710.4486, max: 0, sum: -371044.8552, avg: -3710.4486"}
+{"id":"hfixedastbal.beg","value":"hfixedastbal.beg (183 values): [0]: 0, [45]: 341285.7609, [91]: 211495.5674, [137]: 40814.9341, [182]: 0 | Stats: min: 0, max: 371044.8552, sum: 2.65e+7, avg: 186858.4656"}
+{"id":"fixed_ast_bal","value":"fixed_ast_bal (183 values): [0]: 0, [45]: 350983.3666, [91]: 207785.1189, [137]: 37104.4855, [182]: 0 | Stats: min: 0, max: 371044.8552, sum: 2.65e+7, avg: 186858.4656"}
+{"id":"strt_mo","value":16}
+{"id":"duration_mos","value":24}
+{"id":"hrampup.fct","value":"hrampup.fct (183 values): [0]: 0, [45]: 1, [91]: 1, [137]: 1, [182]: 0 | Stats: min: 0, max: 1, sum: 115.5, avg: 0.9094"}
+{"id":"hours_in_period","value":"hours_in_period (183 values): [0]: 744, [45]: 744, [91]: 2208, [137]: 2184, [182]: 2208 | Stats: min: 672, max: 2208, sum: 330888, avg: 1808.1311"}
+{"id":"net_generation","value":"net_generation (183 values): [0]: 0, [45]: 18871.56, [91]: 56005.92, [137]: 55397.16, [182]: 0 | Stats: min: 0, max: 56005.92, sum: 5.85e+6, avg: 46033.0811"}
+{"id":"wstthrpt","value":"wstthrpt (183 values): [0]: 0, [45]: 20526.96, [91]: 60918.72, [137]: 60256.56, [182]: 0 | Stats: min: 0, max: 60918.72, sum: 6.36e+6, avg: 50071.0706"}
+{"id":"gf","value":"gf (183 values): [0]: 0, [45]: 1547.3704, [91]: 6025.359, [137]: 8015.3571, [182]: 0 | Stats: min: 0, max: 8513.6745, sum: 657656.5557, avg: 5178.3981"}
+{"id":"gr_grdsls","value":"gr_grdsls (183 values): [0]: 0, [45]: 1320.9694, [91]: 5143.7684, [137]: 6842.6032, [182]: 0 | Stats: min: 0, max: 7268.0101, sum: 561432.6127, avg: 4420.7292"}
+{"id":"ppa_cost","value":"ppa_cost (183 values): [0]: 0, [45]: 66.0485, [91]: 257.1884, [137]: 342.1302, [182]: 0 | Stats: min: 0, max: 363.4005, sum: 28071.6306, avg: 221.0365"}
+{"id":"net_grdsls","value":"net_grdsls (183 values): [0]: 0, [45]: 1254.9209, [91]: 4886.58, [137]: 6500.4731, [182]: 0 | Stats: min: 0, max: 6904.6096, sum: 533360.982, avg: 4199.6928"}
+{"id":"embbnft","value":"embbnft (183 values): [0]: 0, [45]: 81.2904, [91]: 316.5396, [137]: 421.0833, [182]: 0 | Stats: min: 0, max: 447.2622, sum: 34549.6992, avg: 272.0449"}
+{"id":"recmtl","value":"recmtl (183 values): [0]: 0, [45]: 44.2106, [91]: 172.1531, [137]: 229.0102, [182]: 0 | Stats: min: 0, max: 243.2478, sum: 18790.1873, avg: 147.9542"}
+{"id":"agreed_generation_prd","value":"agreed_generation_prd (183 values): [0]: 12500, [45]: 12500, [91]: 37500, [137]: 37500, [182]: 37500 | Stats: min: 12500, max: 37500, sum: 5.66e+6, avg: 30942.623"}
+{"id":"generation_sold","value":"generation_sold (183 values): [0]: 0, [45]: 0, [91]: 37500, [137]: 0, [182]: 0 | Stats: min: 0, max: 37500, sum: 2.25e+6, avg: 37500"}
+{"id":"pwa_revenue","value":"pwa_revenue (183 values): [0]: 0, [45]: 0, [91]: 2649.3259, [137]: 0, [182]: 0 | Stats: min: 0, max: 2924.3601, sum: 147545.9983, avg: 2459.1"}
+{"id":"revenue","value":"revenue (183 values): [0]: 0, [45]: 2927.7923, [91]: 14049.9576, [137]: 15165.9236, [182]: 0 | Stats: min: 0, max: 16108.7941, sum: 1.39e+6, avg: 10959.8695"}
+{"id":"apcres_cst","value":"apcres_cst (183 values): [0]: 0, [45]: 99.4738, [91]: 387.3445, [137]: 515.273, [182]: 0 | Stats: min: 0, max: 547.3076, sum: 42277.9214, avg: 332.897"}
+{"id":"inactash_cst","value":"inactash_cst (183 values): [0]: 0, [45]: 75.158, [91]: 292.6603, [137]: 389.3173, [182]: 0 | Stats: min: 0, max: 413.5213, sum: 31943.3184, avg: 251.5222"}
+{"id":"o_m_fee","value":"o_m_fee (183 values): [0]: 0, [45]: 0, [91]: 1808.6065, [137]: 2432.3747, [182]: 0 | Stats: min: 0, max: 2555.5136, sum: 191866.2607, avg: 1918.6626"}
+{"id":"reimbcst_incl_epc_markup","value":"reimbcst_incl_epc_markup (183 values): [0]: 0, [45]: 0, [91]: 454.9776, [137]: 611.8943, [182]: 0 | Stats: min: 0, max: 642.8714, sum: 48266.3562, avg: 482.6636"}
+{"id":"cntrdcnsm","value":"cntrdcnsm (183 values): [0]: 0, [45]: 0, [91]: 423.8921, [137]: 570.0878, [182]: 0 | Stats: min: 0, max: 598.9485, sum: 44968.6548, avg: 449.6865"}
+{"id":"direct_costs","value":"direct_costs (183 values): [0]: 0, [45]: 174.6318, [91]: 3367.481, [137]: 4518.947, [182]: 0 | Stats: min: 0, max: 4758.1625, sum: 359322.5116, avg: 2829.3111"}
+{"id":"rates","value":"rates (183 values): [0]: 0, [45]: 0, [91]: 353.2435, [137]: 475.0732, [182]: 0 | Stats: min: 0, max: 499.1238, sum: 37473.879, avg: 374.7388"}
+{"id":"msa","value":"msa (183 values): [0]: 0, [45]: 0, [91]: 238.4393, [137]: 320.6744, [182]: 0 | Stats: min: 0, max: 336.9085, sum: 25294.8684, avg: 252.9487"}
+{"id":"insurance","value":"insurance (183 values): [0]: 0, [45]: 0, [91]: 529.8652, [137]: 712.6098, [182]: 0 | Stats: min: 0, max: 748.6856, sum: 56210.8186, avg: 562.1082"}
+{"id":"contingency","value":"contingency (183 values): [0]: 0, [45]: 0, [91]: 35.3243, [137]: 47.5073, [182]: 0 | Stats: min: 0, max: 49.9124, sum: 3747.3879, avg: 37.4739"}
+{"id":"rent","value":"rent (183 values): [0]: 0, [45]: 0, [91]: 173.4425, [137]: 233.2609, [182]: 0 | Stats: min: 0, max: 245.0698, sum: 18399.6746, avg: 183.9967"}
+{"id":"legals_professional","value":"legals_professional (183 values): [0]: 0, [45]: 0, [91]: 14.1297, [137]: 19.0029, [182]: 0 | Stats: min: 0, max: 19.965, sum: 1498.9552, avg: 14.9896"}
+{"id":"water_costs","value":"water_costs (183 values): [0]: 0, [45]: 0, [91]: 12.3635, [137]: 16.6276, [182]: 0 | Stats: min: 0, max: 17.4693, sum: 1311.5858, avg: 13.1159"}
+{"id":"fuel_testing","value":"fuel_testing (183 values): [0]: 0, [45]: 0, [91]: 10.5973, [137]: 14.2522, [182]: 0 | Stats: min: 0, max: 14.9737, sum: 1124.2164, avg: 11.2422"}
+{"id":"ea_permit_fee","value":"ea_permit_fee (183 values): [0]: 0, [45]: 0, [91]: 10.5161, [137]: 14.1429, [182]: 0 | Stats: min: 0, max: 14.8589, sum: 1115.5974, avg: 11.156"}
+{"id":"annual_audit","value":"annual_audit (183 values): [0]: 0, [45]: 0, [91]: 8.8311, [137]: 11.8768, [182]: 0 | Stats: min: 0, max: 12.4781, sum: 936.847, avg: 9.3685"}
+{"id":"opex_contg","value":"opex_contg (183 values): [0]: 0, [45]: 0, [91]: 8.8311, [137]: 11.8768, [182]: 0 | Stats: min: 0, max: 12.4781, sum: 936.847, avg: 9.3685"}
+{"id":"rnt_surface_water_drainage","value":"rnt_surface_water_drainage (183 values): [0]: 0, [45]: 0, [91]: 2.3137, [137]: 3.1117, [182]: 0 | Stats: min: 0, max: 3.2693, sum: 245.4539, avg: 2.4545"}
+{"id":"telephones_bnkchrg","value":"telephones_bnkchrg (183 values): [0]: 0, [45]: 0, [91]: 2.1195, [137]: 2.8504, [182]: 0 | Stats: min: 0, max: 2.9947, sum: 224.8433, avg: 2.2484"}
+{"id":"bank_charges","value":"bank_charges (183 values): [0]: 0, [45]: 0, [91]: 0.8831, [137]: 1.1877, [182]: 0 | Stats: min: 0, max: 1.2478, sum: 93.6847, avg: 0.9368"}
+{"id":"overheads","value":"overheads (183 values): [0]: 0, [45]: 0, [91]: 1400.9, [137]: 1884.0547, [182]: 0 | Stats: min: 0, max: 1979.435, sum: 148614.659, avg: 1486.1466"}
+{"id":"htotopexpd.pos","value":"htotopexpd.pos (183 values): [0]: 0, [45]: 174.6318, [91]: 4768.381, [137]: 6403.0017, [182]: 0 | Stats: min: 0, max: 6737.5975, sum: 507937.1706, avg: 3999.5053"}
+{"id":"tot_op_expd","value":"tot_op_expd (183 values): [0]: 0, [45]: -174.6318, [91]: -4768.381, [137]: -6403.0017, [182]: 0 | Stats: min: -6737.5975, max: 0, sum: -507937.1706, avg: -3999.5053"}
+{"id":"ar_bal","value":"ar_bal (183 values): [0]: 0, [45]: 2927.7923, [91]: 4683.3192, [137]: 5055.3079, [182]: 0 | Stats: min: 0, max: 5369.598, sum: 493238.2283, avg: 3883.7656"}
+{"id":"movement_ar","value":"movement_ar (183 values): [0]: 0, [45]: 94.4449, [91]: 0, [137]: 123.3002, [182]: 0 | Stats: min: -5369.598, max: 578.6117, sum: -0, avg: -0"}
+{"id":"ap_bal","value":"ap_bal (183 values): [0]: 0, [45]: 174.6318, [91]: 1589.4603, [137]: 2134.3339, [182]: 0 | Stats: min: 0, max: 2245.8658, sum: 171058.2607, avg: 1346.9154"}
+{"id":"movement_ap","value":"movement_ap (183 values): [0]: 0, [45]: 5.6333, [91]: 0, [137]: 52.0569, [182]: 0 | Stats: min: -2245.8658, max: 1033.0116, sum: 0, avg: 0"}
+{"id":"net_working_cap_movement","value":"net_working_cap_movement (183 values): [0]: 0, [45]: -88.8116, [91]: 0, [137]: -71.2433, [182]: 0 | Stats: min: -296.0388, max: 3123.7322, sum: -0, avg: -0"}
+{"id":"op_cashflow","value":"op_cashflow (183 values): [0]: 0, [45]: 2664.3489, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 2753.1605, sum: 38533.6649, avg: 1482.064"}
+{"id":"sources_of_cash","value":"sources_of_cash (183 values): [0]: 0, [45]: 9697.6057, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 31807.7857, sum: 371044.8552, avg: 8628.9501"}
+{"id":"uses_of_cash","value":"uses_of_cash (183 values): [0]: 0, [45]: 9697.6057, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 31807.7857, sum: 371044.8552, avg: 8628.9501"}
+{"id":"summ_sources_chk","value":0}
+{"id":"sources_chk","value":"sources_chk (391 values): [0]: 0, [97]: 0, [195]: , [293]: , [390]:  | Stats: min: 0, max: 0, sum: 0"}
+{"id":"sources_difference","value":"sources_difference (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 0, sum: 0"}
+{"id":"cashflow_avail_senior_debt","value":"cashflow_avail_senior_debt (297 values): [0]: 0, [74]: 8373.4606, [148]: 3123.7322, [222]: 0, [296]: 0 | Stats: min: 0, max: 10245.1239, sum: 845432.5871, avg: 8370.6197"}
+{"id":"cashflow_avail_senior_debt_2","value":"cashflow_avail_senior_debt_2 (183 values): [0]: 0, [45]: 0, [91]: 9281.5766, [137]: 8691.6786, [182]: 0 | Stats: min: -0, max: 10245.1239, sum: 845432.5871, avg: 6038.8042"}
+{"id":"cashflow_avail_senior_debt_1","value":"cashflow_avail_senior_debt_1 (114 values): [0]: 0, [28]: 0, [57]: 0, [85]: 0, [113]: 0 | Stats: min: 0, max: 0, sum: 0"}
+{"id":"prj_cst_financed","value":"prj_cst_financed (183 values): [0]: 0, [45]: 7033.2569, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 31807.7857, sum: 332511.1903, avg: 7732.8184"}
+{"id":"Solve!F44","value":[0,0]}
+{"id":"cashflow_avail_senior_debt_chk_2","value":"cashflow_avail_senior_debt_chk_2 (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 0, sum: 0.0001, avg: 0"}
+{"id":"cashflow_avail_senior_debt_chk_1","value":"cashflow_avail_senior_debt_chk_1 (114 values): [0]: 0, [28]: 0, [57]: 0, [85]: 0, [113]: 0 | Stats: min: 0, max: 0, sum: 0"}
+{"id":"prj_cst_financed_chk","value":"prj_cst_financed_chk (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 0, sum: 0"}
+{"id":"summ_Solve!F44","value":0}
+{"id":"counter","value":"counter (391 values): [0]: 1, [97]: 98, [195]: 196, [293]: 294, [390]: 391 | Stats: min: 1, max: 391, sum: 76636, avg: 196"}
+{"id":"tot","value":183}
+{"id":"flag","value":"flag (183 values): [0]: 1, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 1, avg: 1"}
+{"id":"num_mo_prds","value":48}
+{"id":"mo_flag","value":"mo_flag (183 values): [0]: 1, [45]: 1, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 48, avg: 1"}
+{"id":"primary_tmln_flag","value":"primary_tmln_flag (183 values): [0]: 0, [45]: 0, [91]: 1, [137]: 1, [182]: 1 | Stats: min: 0, max: 1, sum: 135, avg: 1"}
+{"id":"mos_mdl_prd","value":"mos_mdl_prd (183 values): [0]: 1, [45]: 1, [91]: 3, [137]: 3, [182]: 3 | Stats: min: 1, max: 3, sum: 453, avg: 2.4754"}
+{"id":"beg","value":"beg (183 values): [0]: 01 Jan 26 , [45]: 01 Oct 29 , [91]: 01 Oct 40 , [137]: 01 Apr 52 , [182]: 01 Jul 63  | Stats: min: 1, max: 1, sum: 183, avg: 1"}
+{"id":"end","value":"end (183 values): [0]: 31 Jan 26 , [45]: 31 Oct 29 , [91]: 31 Dec 40 , [137]: 30 Jun 52 , [182]: 30 Sep 63  | Stats: min: 28, max: 31, sum: 5578, avg: 30.4809"}
+{"id":"fin_close_dt_flag","value":"fin_close_dt_flag (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 1, avg: 1"}
+{"id":"constprd","value":"constprd (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 1, avg: 1"}
+{"id":"constprd_dt","value":"31 Dec 2029 "}
+{"id":"hendconstprdflag.constprd","value":"hendconstprdflag.constprd (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 1, avg: 1"}
+{"id":"hconstprdflag.constprd","value":"hconstprdflag.constprd (183 values): [0]: 0, [45]: 1, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 42, avg: 1"}
+{"id":"frst_op_prd_flag","value":"frst_op_prd_flag (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 1, avg: 1"}
+{"id":"hlstopprdflag.end","value":"31 Dec 2054 "}
+{"id":"lst_op_prd_flag","value":"lst_op_prd_flag (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 1, avg: 1"}
+{"id":"op_prd_flag","value":"op_prd_flag (183 values): [0]: 0, [45]: 0, [91]: 1, [137]: 1, [182]: 0 | Stats: min: 0, max: 1, sum: 100, avg: 1"}
+{"id":"frst_post_op_prd_flag","value":"frst_post_op_prd_flag (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 1, avg: 1"}
+{"id":"end_dt","value":"31 Dec 47 "}
+{"id":"hseniordebtlnlifeflag.end","value":"hseniordebtlnlifeflag.end (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 1, avg: 1"}
+{"id":"senior_debt_ln_life_flag","value":"senior_debt_ln_life_flag (183 values): [0]: 0, [45]: 0, [91]: 1, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 72, avg: 1"}
+{"id":"llcr_date_flag","value":"llcr_date_flag (183 values): [0]: 0, [45]: 0, [91]: 1, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 72, avg: 1"}
+{"id":"end_1","value":"31 Dec 2054 "}
+{"id":"end_2","value":"end_2 (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 1, avg: 1"}
+{"id":"useful_life_ast_flag","value":"useful_life_ast_flag (183 values): [0]: 0, [45]: 0, [91]: 1, [137]: 1, [182]: 0 | Stats: min: 0, max: 1, sum: 100, avg: 1"}
+{"id":"hpwatermflag.end_dt","value":"31 Dec 44 "}
+{"id":"hpwatermflag.end","value":"hpwatermflag.end (183 values): [0]: 0, [45]: 0, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 1, avg: 1"}
+{"id":"pwa_term_flag","value":"pwa_term_flag (183 values): [0]: 0, [45]: 0, [91]: 1, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 60, avg: 1"}
+{"id":"strt_dt","value":"31 Dec 28 "}
+{"id":"lst_12_mos_const_flag","value":"lst_12_mos_const_flag (183 values): [0]: 0, [45]: 1, [91]: 0, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 12, avg: 1"}
+{"id":"mo","value":"mo (183 values): [0]: 0, [45]: 0, [91]: 1, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 37, avg: 1"}
+{"id":"end_mo","value":12}
+{"id":"end_fin_flag","value":"end_fin_flag (183 values): [0]: 0, [45]: 0, [91]: 1, [137]: 0, [182]: 0 | Stats: min: 0, max: 1, sum: 37, avg: 1"}
+{"id":"fin_end_applicable_prd","value":"fin_end_applicable_prd (183 values): [0]: 31 Dec 26 , [45]: 31 Dec 29 , [91]: 31 Dec 40 , [137]: 31 Dec 52 , [182]: 31 Dec 63  | Stats: min: 31, max: 31, sum: 5673, avg: 31"}
+{"id":"financial_year","value":"financial_year (183 values): [0]: 2026, [45]: 2029, [91]: 2040, [137]: 2052, [182]: 2063 | Stats: min: 2026, max: 2063, sum: 373581, avg: 2041.4262"}
+{"id":"htimelinelabel1.counter","value":"htimelinelabel1.counter (183 values): [0]: 1, [45]: 3, [91]: 4, [137]: 4, [182]: 5 | Stats: min: 1, max: 5, sum: 708, avg: 3.8689"}
+{"id":"cntr","value":"cntr (183 values): [0]: 0, [45]: 0, [91]: 44, [137]: 90, [182]: 100 | Stats: min: 0, max: 100, sum: 8550, avg: 63.3333"}
+{"id":"cntr_qtr","value":"cntr_qtr (183 values): [0]: 0, [45]: 0, [91]: 4, [137]: 2, [182]: 0 | Stats: min: 0, max: 4, sum: 250, avg: 2.5"}
+{"id":"cntr_yr_num","value":"cntr_yr_num (183 values): [0]: 0, [45]: 0, [91]: 11, [137]: 23, [182]: 0 | Stats: min: 0, max: 25, sum: 1300, avg: 13"}
+{"id":"const_qtr_counter","value":"const_qtr_counter (183 values): [0]: 0, [45]: 40, [91]: 42, [137]: 42, [182]: 42 | Stats: min: 0, max: 42, sum: 6573, avg: 37.1356"}
+{"id":"days_in_period","value":"days_in_period (183 values): [0]: 31, [45]: 31, [91]: 92, [137]: 91, [182]: 92 | Stats: min: 28, max: 92, sum: 13787, avg: 75.3388"}

@@ -1,0 +1,1527 @@
+===================================================================
+--- a/src/Check.rhub	
++++ b/src/Check.rhub	
+@@ -0,0 +1,9 @@
++// TIMELINE: Unable to detect (no data in timeseries range)
++
++# h_check_summary: CHECK SUMMARY
++
++  calc[n] Check!F10 = {
++[:3] = {{summ_bs}}
++[3] = {{summ_sources_chk}}
++[4] = {{summ_Solve!F44}}
++}
+\ No newline at end of file
+
+===================================================================
+--- a/src/Const.rhub	
++++ b/src/Const.rhub	
+@@ -0,0 +1,65 @@
++// HYBRID TIMELINE: MONTHLY (PERIODS 1-47) [2026-2029], then QUARTERLY (PERIODS 48-182) [2029-2063]
++
++# h_epc_cost: EPC COST
++
++  /// @label EPC base cost
++  /// @unit $ 000s
++  calc[n] epc_base_cost = {{epc_cost_1}}*{{cst[n]}}
++
++  /// @label EPC contingency
++  /// @unit $ 000s
++  calc[n] epc_contingency = {{epc_spent_contg_1}}*{{epc_base_cost[n]}}
++
++
++# h_oth_const_coss: OTHER CONSTRUCTION COSS
++
++  ## h_spv_cst_dur: SPV costs during construction
++
++    /// @label SPV costs during construction
++    /// @unit $ 000s
++    calc[n] spv_cst_dur_const = {{ann_spv_1}}/{{months_in_year}}*{{hconstprdflag.constprd[n]}}
++
++  ## h_insurance: Construction insurance
++
++    /// @label Construction insurance cost
++    /// @unit $ 000s
++    calc[n] hinsurance.cst = {{const_insurance_amt_1}}*{{fin_close_dt_flag[n]}}
++
++  ## h_devcst: Development costs
++
++    /// @label Development costs
++    /// @unit $ 000s
++    calc[n] devcst = {{devcst_amt_1}}*{{fin_close_dt_flag[n]}}
++
++  ## h_development_fee: Development fee
++
++    /// @label Development fee
++    /// @unit $ 000s
++    calc[n] development_fee = {{dev_fee_amt_1}}*{{fin_close_dt_flag[n]}}
++
++  ## h_o_m_mob: O&M mobilisation
++
++    /// @label O&M mobilisation
++    /// @unit $ 000s
++    calc[n] o_m_mob = {{o_m_mob_amt_1}}*{{hendconstprdflag.constprd[n]}}
++
++  ## h_pwa_capex: PWA capex
++
++    /// @label PWA capex
++    /// @unit $ 000s
++    calc[n] pwa_capex = {{pwa_capex_amt_1}}/{{months_in_year}}*{{mos_mdl_prd[n]}}*{{lst_12_mos_const_flag[n]}}
++
++
++# h_const_cst: CONSTRUCTION COSTS
++
++  /// @label Construction costs POS
++  /// @unit $ 000s
++  calc[n] pos = SUM(§{{epc_base_cost[n]}}, {{epc_contingency[n]}}, {{spv_cst_dur_const[n]}}, {{hinsurance.cst[n]}}, {{devcst[n]}}, {{development_fee[n]}}, {{o_m_mob[n]}}, {{pwa_capex[n]}}§)
++
++  /// @label Construction costs
++  /// @unit $ 000s
++  calc[n] const_cst = -1*{{pos[n]}}
++
++  /// @label Sum of Construction costs POS
++  /// @unit $ 000s
++  calc sum_pos = SUM({{pos[:]}})
+\ No newline at end of file
+
+===================================================================
+--- a/src/DSRA.rhub	
++++ b/src/DSRA.rhub	
+@@ -0,0 +1,1 @@
++// HYBRID TIMELINE: MONTHLY (PERIODS 1-47) [2026-2029], then QUARTERLY (PERIODS 48-182) [2029-2063]
+\ No newline at end of file
+
+===================================================================
+--- a/src/Equity.rhub	
++++ b/src/Equity.rhub	
+@@ -0,0 +1,60 @@
++// HYBRID TIMELINE: MONTHLY (PERIODS 1-47) [2026-2029], then QUARTERLY (PERIODS 48-182) [2029-2063]
++
++# h_share_capital: SHARE CAPITAL
++
++  /// @label Share capital redemption POS
++  /// @unit $ 000s
++  calc[n] shcap_redemption_pos = {{shcap_bal_beg[n]}}*{{lst_op_prd_flag[n]}}
++
++  /// @label Share capital redemption
++  /// @unit $ 000s
++  calc[n] shcap_redemption = -1*{{shcap_redemption_pos[n]}}
++
++  /// @label Share capital balance BEG
++  /// @unit $ 000s
++  calc[n] shcap_bal_beg = {{shcap_bal[n-1]}}
++
++  /// @label Share capital balance
++  /// @unit $ 000s
++  calc[n] shcap_bal = {{shcap_bal_beg[n]}}+{{drwdn_dur_const[n]}}-{{shcap_redemption_pos[n]}}
++
++
++# h_ret_earnings: RETAINED EARNINGS
++
++  /// @label Retained earnings balance BEG
++  /// @unit $ 000s
++  calc[n] hretearnings.bal_beg = {{hretearnings.bal[n-1]}}
++
++  /// @label Retained earnings balance
++  /// @unit $ 000s
++  calc[n] hretearnings.bal = {{hretearnings.bal_beg[n]}}+{{pft_after_tax[n]}}-{{pd_pos[n]}}
++
++
++# h_retained_cash: RETAINED CASH
++
++  /// @label Retained cash balance BEG
++  /// @unit $ 000s
++  calc[n] cshbal_beg = {{cshbal[n-1]}}
++
++  /// @label Retained cash balance
++  /// @unit $ 000s
++  calc[n] cshbal = {{cshbal_beg[n]}}+{{cf_avail_divd[n]}}-{{pd_pos[n]}}
++
++
++# h_dividends: DIVIDENDS
++
++  /// @label Earnings available for dividend
++  /// @unit $ 000s
++  calc[n] earnings_avail_dividend = MAX(0,SUM(§{{hretearnings.bal_beg[n]}}, {{pft_after_tax[n]}}§))
++
++  /// @label Cash available for dividends
++  /// @unit $ 000s
++  calc[n] csh_avail = MAX(0,SUM(§{{cshbal_beg[n]}}, {{cf_avail_divd[n]}}§))
++
++  /// @label Dividends paid POS
++  /// @unit $ 000s
++  calc[n] pd_pos = MIN(§{{earnings_avail_dividend[n]}}, {{csh_avail[n]}}§)
++
++  /// @label Dividends paid
++  /// @unit $ 000s
++  calc[n] dividends_paid = -1*{{pd_pos[n]}}
+\ No newline at end of file
+
+===================================================================
+--- a/src/Esc.rhub	
++++ b/src/Esc.rhub	
+@@ -0,0 +1,7 @@
++// HYBRID TIMELINE: MONTHLY (PERIODS 1-47) [2026-2029], then QUARTERLY (PERIODS 48-182) [2029-2063]
++
++# h_cpi_escalation: CPI ESCALATION
++
++  /// @label CPI escalation factor
++  /// @unit factor
++  calc[n] fct = (1+{{cpi_rt_1}})^INT(YEARFRAC({{fin_close_dt_2}},{{end[n]}}))
+\ No newline at end of file
+
+===================================================================
+--- a/src/Fin.rhub	
++++ b/src/Fin.rhub	
+@@ -0,0 +1,146 @@
++// HYBRID TIMELINE: MONTHLY (PERIODS 1-47) [2026-2029], then QUARTERLY (PERIODS 48-182) [2029-2063]
++
++# h_project_costs_1: PROJECT COSTS
++
++  /// @label Project costs to be financed
++  /// @unit $ 000s
++  calc[n] financed = {{pos[n]}}+{{hfinancingcosts.pos[n]}}-{{op_cashflow[n]}}
++
++  /// @label Total project costs to be financed
++  /// @unit $ 000s
++  calc tot_financed = SUM({{prj_cst_financed[:]}})
++
++
++# h_eq_draw_down: EQUITY DRAW DOWN
++
++  ## h_pro_rata_drwdn: Equity pro rata drawdown
++
++    /// @label Equity pro rata drawdown
++    /// @unit $ 000s
++    calc[n] eq_pro_rata_drwdn = {{prj_cst_financed[n]}}*(1-{{leverage_2}})
++
++  ## h_active_invst_prof: Active equity investment profile
++
++    /// @label Equity drawdown during construction
++    /// @unit $ 000s
++    calc[n] drwdn_dur_const = INDEX(§{{[Empty cells (upfront equity drawdown placeholder)][n]}}, {{eq_pro_rata_drwdn[n]}}§,{{eq_invst_prof_switch_1}})
++
++
++# h_senior_debt: SENIOR DEBT
++
++  ## h_debt_capacity: Debt capacity
++
++    /// @label All-in repayment period interest rate
++    /// @unit %
++    calc all_rpmt_prd_intrt = {{reference_rate_1}}+{{rpmt_prd_mrgn_1}}
++
++    /// @label Period senior debt discount rate
++    /// @unit rate
++    calc[n] prd_disc_rt = {{all_rpmt_prd_intrt}}/{{day_count_basis_1}}*{{days_in_period[n]}}
++
++    /// @label Senior debt discount factor
++    /// @unit factor
++    calc[n] disc_fct = IF({{hendconstprdflag.constprd[n]}}=1,1,{{disc_fct[n-1]}}/(1+{{prd_disc_rt[n]}}))
++
++    /// @label PWA revenue excluded from CFADS for debt sizing
++    /// @unit $ 000s
++    calc[n] pwa_rev_excluded_cfads_sizing = {{pwa_revenue[n]}}*(1-{{include_pwa_rev_cfads_sizing_1}})
++
++    /// @label CFADS for debt sizing
++    /// @unit $ 000s
++    calc[n] cfads_sizing = {{cashflow_avail_senior_debt_2[n]}}-{{pwa_rev_excluded_cfads_sizing[n]}}
++
++    /// @label Senior debt service at target ratio
++    /// @unit $ 000s
++    calc[n] svc_target_rt = {{cfads_sizing[n]}}/{{target_dscr_1}}*{{senior_debt_ln_life_flag[n]}}
++
++    /// @label Debt capacity
++    /// @unit $ 000s
++    calc debt_capacity = SUMPRODUCT({{disc_fct[:]}},{{svc_target_rt[:]}})
++
++    /// @label Leverage at debt capacity
++    /// @unit %
++    calc leverage_1 = {{debt_capacity}}/{{tot_financed}}
++
++    /// @label Senior debt leverage
++    /// @unit %
++    calc leverage_2 = INDEX(§{{leverage_1}}, {{input_leverage_1}}§,{{sizing_method_1}})
++
++  ## h_drwdn: Senior debt drawdown
++
++    /// @label Senior debt drawdown
++    /// @unit $ 000s
++    calc[n] senior_debt_drwdn = {{prj_cst_financed[n]}}*{{leverage_2}}
++
++  ## h_senior_debt_1: Senior debt
++
++    /// @label Senior debt balance BEG
++    /// @unit $ 000s
++    calc[n] bal_beg = {{bal[n-1]}}
++
++    /// @label Senior debt balance
++    /// @unit $ 000s
++    calc[n] bal = {{bal_beg[n]}}+{{senior_debt_drwdn[n]}}-{{hsculptedprincipalrpmt.pos[n]}}
++
++  ## h_rpmt_prd_int: Senior debt repayment period interest
++
++    /// @label Senior debt repayment period interest POS
++    /// @unit $ 000s
++    calc[n] hrpmtprdint.pos = {{bal_beg[n]}}*{{all_rpmt_prd_intrt}}/{{day_count_basis_1}}*{{days_in_period[n]}}*{{senior_debt_ln_life_flag[n]}}
++
++    /// @label Senior debt repayment period interest
++    /// @unit $ 000s
++    calc[n] senior_debt_rpmt_prd_int = -1*{{hrpmtprdint.pos[n]}}
++
++  ## h_sculpted_principal_rpmt: Senior debt sculpted principal repayment
++
++    /// @label Senior debt sculpted repayment POS
++    /// @unit $ 000s
++    calc[n] hsculptedprincipalrpmt.pos = {{svc_target_rt[n]}}-{{hrpmtprdint.pos[n]}}
++
++    /// @label Senior debt sculpted repayment
++    /// @unit $ 000s
++    calc[n] senior_debt_sculpted_rpmt = -1*{{hsculptedprincipalrpmt.pos[n]}}
++
++  ## h_upfront_fee: Upfront fee
++
++    /// @label Upfront fee
++    /// @unit $ 000s
++    calc[n] upfront_fee = {{commitment_1}}*{{upfront_fee_rt_1}}*{{fin_close_dt_flag[n]}}
++
++  ## h_commitment_fee: Commitment fee
++
++    /// @label Undrawn commitment
++    /// @unit $ 000s
++    calc[n] undrawn = MAX({{commitment_1}}-{{bal_beg[n]}},0)
++
++    /// @label Commitment fee
++    /// @unit $ 000s
++    calc[n] commitment_fee = {{undrawn[n]}}*{{commitment_fee_rt_1}}*{{days_in_period[n]}}/{{day_count_basis_1}}*{{hconstprdflag.constprd[n]}}
++
++  ## h_int_dur_const: Interest during construction
++
++    /// @label All-in interest rate
++    /// @unit %
++    calc all_intrt = {{reference_rate_1}}+{{constprd_mrgn_1}}
++
++    /// @label Interest during construction
++    /// @unit $ 000s
++    calc[n] int_dur_const = {{bal_beg[n]}}*{{all_intrt}}*{{days_in_period[n]}}/{{day_count_basis_1}}*{{hconstprdflag.constprd[n]}}
++
++  ## h_financing_costs: Financing costs
++
++    /// @label Financing costs POS
++    /// @unit $ 000s
++    calc[n] hfinancingcosts.pos = {{upfront_fee[n]}}+{{commitment_fee[n]}}+{{int_dur_const[n]}}
++
++    /// @label Financing costs
++    /// @unit $ 000s
++    calc[n] financing_costs = -1*{{hfinancingcosts.pos[n]}}
++
++
++# h_eq_invst_irr: EQUITY INVESTMENT FOR IRR
++
++  /// @label Equity investment for IRR calc
++  /// @unit $ 000s
++  calc[n] calc = -1*{{drwdn_dur_const[n]}}+{{flag[n]}}*{{small_negative_val_irr}}
+\ No newline at end of file
+
+===================================================================
+--- a/src/FS.rhub	
++++ b/src/FS.rhub	
+@@ -0,0 +1,91 @@
++// HYBRID TIMELINE: MONTHLY (PERIODS 1-47) [2026-2029], then QUARTERLY (PERIODS 48-182) [2029-2063]
++
++# h_is: INCOME STATEMENT
++
++  /// @label EBITDA
++  /// @unit $ 000s
++  calc[n] ebitda = SUM(§{{revenue[n]}}, {{tot_op_expd[n]}}§)
++
++  /// @label EBIT
++  /// @unit $ 000s
++  calc[n] ebit = {{ebitda[n]}}+SUM({{fixed_ast_depr[n]}})
++
++  /// @label Profit before tax
++  /// @unit $ 000s
++  calc[n] pft_before_tax = {{ebit[n]}}+SUM(§{{senior_debt_rpmt_prd_int[n]}}, {{[Empty cells (shareholder loan interest placeholder)][n]}}§)
++
++  /// @label Profit after tax
++  /// @unit $ 000s
++  calc[n] pft_after_tax = {{pft_before_tax[n]}}+{{[Empty cells (corporate tax placeholder)][n]}}
++
++  /// @label Additions to retained earnings
++  /// @unit $ 000s
++  calc[n] additions_ret_earnings = {{pft_after_tax[n]}}+{{dividends_paid[n]}}
++
++
++# h_cf_statement: CASH FLOW STATEMENT
++
++  /// @label Operating cashflow
++  /// @unit $ 000s
++  calc[n] hcfstatement.op_cashflow = SUM(§{{ebitda[n]}}, {{net_working_cap_movement[n]}}, {{[Empty cells (corporate tax placeholder)][n]}}§)
++
++  /// @label Cashflow available for senior debt
++  /// @unit $ 000s
++  calc[n] hcfstatement.cashflow_avail_senior_debt = {{hcfstatement.op_cashflow[n]}}+SUM(§{{const_cst[n]}}, {{financing_costs[n]}}, {{senior_debt_drwdn[n]}}, {{drwdn_dur_const[n]}}§)
++
++  /// @label Cash flow available for DSRA
++  /// @unit $ 000s
++  calc[n] cf_avail_dsra = {{hcfstatement.cashflow_avail_senior_debt[n]}}+SUM(§{{senior_debt_rpmt_prd_int[n]}}, {{senior_debt_sculpted_rpmt[n]}}§)
++
++  /// @label Cashflow available for shareholder loan
++  /// @unit $ 000s
++  calc[n] cashflow_avail_shln = {{cf_avail_dsra[n]}}+SUM(§{{[Empty cells (dsra deposits placeholder)][n]}}, {{[Empty cells (dsra withdrawal placeholder)][n]}}§)
++
++  /// @label Cashflow available for share capital redemption
++  /// @unit $ 000s
++  calc[n] cashflow_avail_shcap_redemption = {{cashflow_avail_shln[n]}}+SUM(§{{[Empty cells (shareholder loan interest placeholder)][n]}}, {{[Empty cells (shareholder loan principal repayment placeholder)][n]}}§)
++
++  /// @label Cash flow available for dividends
++  /// @unit $ 000s
++  calc[n] cf_avail_divd = {{cashflow_avail_shcap_redemption[n]}}+{{shcap_redemption[n]}}
++
++  /// @label Net cash flow
++  /// @unit $ 000s
++  calc[n] net_cash_flow = {{cf_avail_divd[n]}}+{{dividends_paid[n]}}
++
++
++# h_balance_sheet: BALANCE SHEET
++
++  ## h_non_cur_ast: Non current assets
++
++    /// @label Non current assets
++    /// @unit $ 000s
++    calc[n] non_cur_ast = SUM({{fixed_ast_bal[n]}})
++
++  ## h_current_assets: Current assets
++
++    /// @label Current assets
++    /// @unit $ 000s
++    calc[n] current_assets = SUM(§{{cshbal[n]}}, {{ar_bal[n]}}, {{[Empty cells (dsra balance placeholder)][n]}}§)
++
++    /// @label Total assets
++    /// @unit $ 000s
++    calc[n] total_assets = {{current_assets[n]}}+{{non_cur_ast[n]}}
++
++    /// @label Total liabilities
++    /// @unit $ 000s
++    calc[n] tot_liab = SUM(§{{ap_bal[n]}}, {{bal[n]}}, {{shcap_bal[n]}}, {{hretearnings.bal[n]}}§)
++
++
++# h_bs_chk: BALANCE SHEET CHECK
++
++  /// @label Balance sheet check
++  /// @unit check
++  calc summ_bs = IF(SUM({{bs[:]}})<>0,1,0)
++
++  /// @label Balance sheet check
++  /// @unit check
++  calc[n] bs = IF(ABS({{total_assets[n]}}-{{tot_liab[n]}})>{{CHK_TOL[]}},1,0)
++
++  /// @label Balance sheet difference
++  calc[n] bs_difference = {{total_assets[n]}}-{{tot_liab[n]}}
+\ No newline at end of file
+
+===================================================================
+--- a/src/InpC.rhub	
++++ b/src/InpC.rhub	
+@@ -0,0 +1,394 @@
++
++
++# h_timing_assumptions: TIMING ASSUMPTIONS
++
++  /// @label First date of time rulers
++  /// @unit date
++  input frst_dt_time_rulers_1 = [01 Jan 26 ]
++
++  /// @label Financial year end date of first model period
++  /// @unit date
++  input fin_yr_enddt_frst_mdl_prd_1 = [31 Dec 26 ]
++
++  /// @label Financial year end month number
++  /// @unit month #
++  input fin_yr_end_mo_num = [12]
++
++  /// @label Length of operating period
++  /// @unit months
++  input length_op_prd = [3]
++
++  /// @label Escalation period end month
++  /// @unit month
++  input escalation_prd_end_mo = [12]
++
++  /// @label Financial close date
++  /// @unit date
++  input fin_close_dt_2 = [30 Jun 26 ]
++
++  /// @label Construction period length
++  /// @unit months
++  input constprd_length_2 = [42]
++
++  /// @label Length of PPA
++  /// @unit years
++  input length_of_ppa = [25]
++
++  /// @label Extend PPA in the event of delay
++  /// @unit 1 = yes, 0 = no
++  input extend_ppa_event_dly = [0]
++
++  /// @label Contract extension
++  /// @unit years
++  input cntr_extension = [0]
++
++
++# h_project_costs: PROJECT COSTS
++
++  /// @label EPC cost
++  /// @unit $ 000s
++  input epc_cost_1 = [300000]
++
++  /// @label EPC spent contingency
++  /// @unit %
++  input epc_spent_contg_1 = [0.05]
++
++  /// @label Annual SPV costs
++  /// @unit $ 000s p.a.
++  input ann_spv_1 = [1200]
++
++  /// @label Construction insurance - base amount
++  /// @unit $ 000s
++  input const_insurance_amt_1 = [850]
++
++  /// @label Development costs - base amount
++  /// @unit $ 000s
++  input devcst_amt_1 = [2200]
++
++  /// @label Development fee - base amount
++  /// @unit $ 000s
++  input dev_fee_amt_1 = [0]
++
++  /// @label O&M mobilisation - base amount
++  /// @unit $ 000s
++  input o_m_mob_amt_1 = [650]
++
++  /// @label PWA capex - base amount
++  /// @unit $ 000s
++  input pwa_capex_amt_1 = [22000]
++
++
++# h_generation_assumptions: GENERATION ASSUMPTIONS
++
++  /// @label Plant net capacity
++  /// @unit MW
++  input plnt_net_capacity_1 = [28.5]
++
++  /// @label Plant throughput
++  /// @unit tonnes/hr
++  input plnt_thrpt_1 = [31]
++
++  /// @label Plant availability
++  /// @unit %
++  input plnt_avail_1 = [0.89]
++
++  /// @label Ramp-up start quarter (construction)
++  /// @unit quarter
++  input ramp_up_strt_qtr_const_1 = [6]
++
++  /// @label Ramp-up duration
++  /// @unit quarters
++  input ramp_up_duration_1 = [8]
++
++
++# h_escalation_assumptions: ESCALATION ASSUMPTIONS
++
++  /// @label CPI escalation rate
++  /// @unit % p.a.
++  input cpi_rt_1 = [0.025]
++
++
++# h_rev_assumptions: REVENUE ASSUMPTIONS
++
++  /// @label Gate fee rate (real)
++  /// @unit $/tonne
++  input gf_rt_real_1 = [70]
++
++  /// @label Grid sales rate (real)
++  /// @unit $/MWh
++  input grdsls_rt_real_1 = [65]
++
++  /// @label PPA cost percentage
++  /// @unit %
++  input ppa_cst_pct_1 = [0.05]
++
++  /// @label Embedded benefits rate (real)
++  /// @unit $/MWh
++  input embbnft_rt_real_1 = [4]
++
++  /// @label Recovered materials rate (real)
++  /// @unit $/tonne
++  input recmtl_rt_real_1 = [100]
++
++  /// @label Recovery rate
++  /// @unit %
++  input recovery_rate_1 = [0.02]
++
++  ## h_pwa_assumptions: PWA assumptions
++
++    /// @label PWA switch (1 = on, 0 = off)
++    /// @unit flag
++    input switch_0_off_1 = [1]
++
++    /// @label PWA term
++    /// @unit years
++    input pwa_term_1 = [15]
++
++    /// @label PWA agreed annual generation
++    /// @unit MWh p.a.
++    input agreed_ann_generation_1 = [150000]
++
++    /// @label PWA price uplift (real)
++    /// @unit $/MWh
++    input prc_uplft_real_1 = [50]
++
++
++# h_dir_cst_assumptions: DIRECT COST ASSUMPTIONS
++
++  /// @label APC residue rate
++  /// @unit % of feedstock
++  input apcres_rt_1 = [0.03]
++
++  /// @label APC residue contract price (real)
++  /// @unit $/tonne
++  input apcres_cntrprc_real_1 = [150]
++
++  /// @label Inactive ash rate
++  /// @unit % of feedstock
++  input inactash_rt_1 = [0.2]
++
++  /// @label Inactive ash contract price (real)
++  /// @unit $/tonne
++  input inactash_cntrprc_real_1 = [17]
++
++  /// @label O&M fee per quarter
++  /// @unit $ 000s
++  input o_m_fee_qtr_1 = [1280]
++
++  /// @label Reimbursable costs per quarter
++  /// @unit $ 000s
++  input reimbcst_qtr_1 = [280]
++
++  /// @label EPC markup on reimbursables
++  /// @unit %
++  input epc_markup_reimbursables_1 = [0.15]
++
++  /// @label Contracted consumables
++  /// @unit $ 000s p.a.
++  input cntrdcnsm_1 = [1200]
++
++
++# h_overhead_assumptions: OVERHEAD ASSUMPTIONS
++
++  /// @label Rates
++  /// @unit $ 000s p.a.
++  input hoverheadassumptions.rates_1 = [1000]
++
++  /// @label MSA
++  /// @unit $ 000s p.a.
++  input hoverheadassumptions.msa_1 = [675]
++
++  /// @label Insurance
++  /// @unit $ 000s p.a.
++  input hoverheadassumptions.insurance_1 = [1500]
++
++  /// @label Contingency
++  /// @unit $ 000s p.a.
++  input hoverheadassumptions.contingency_1 = [100]
++
++  /// @label Rent
++  /// @unit $ 000s p.a.
++  input hoverheadassumptions.rent_1 = [491]
++
++  /// @label Legals and professional
++  /// @unit $ 000s p.a.
++  input hoverheadassumptions.legals_professional_1 = [40]
++
++  /// @label Water costs
++  /// @unit $ 000s p.a.
++  input hoverheadassumptions.water_costs_1 = [35]
++
++  /// @label Fuel testing
++  /// @unit $ 000s p.a.
++  input hoverheadassumptions.fuel_testing_1 = [30]
++
++  /// @label EA permit fee
++  /// @unit $ 000s p.a.
++  input hoverheadassumptions.ea_permit_fee_1 = [29.77]
++
++  /// @label Annual audit
++  /// @unit $ 000s p.a.
++  input hoverheadassumptions.annual_audit_1 = [25]
++
++  /// @label Opex contingency
++  /// @unit $ 000s p.a.
++  input hoverheadassumptions.opex_contg_1 = [25]
++
++  /// @label Rent for surface water drainage
++  /// @unit $ 000s p.a.
++  input hoverheadassumptions.rnt_surface_water_drainage_1 = [6.55]
++
++  /// @label Telephones/bank charges
++  /// @unit $ 000s p.a.
++  input hoverheadassumptions.telephones_bnkchrg_1 = [6]
++
++  /// @label Bank charges
++  /// @unit $ 000s p.a.
++  input hoverheadassumptions.bank_charges_1 = [2.5]
++
++
++# h_working_cap_assumptions: WORKING CAPITAL ASSUMPTIONS
++
++  /// @label Accounts receivable lag
++  /// @unit months
++  input ar_lag_2 = [1]
++
++  /// @label Accounts payable lag
++  /// @unit months
++  input ap_lag_2 = [1]
++
++
++# h_financing: FINANCING
++
++  /// @label Equity investment profile switch
++  /// @unit switch
++  input eq_invst_prof_switch_1 = [2]
++
++  ## h_senior_debt_facility: Senior debt facility
++
++    /// @label Senior debt input leverage
++    /// @unit %
++    input input_leverage_1 = [0.75]
++
++    /// @label Senior debt sizing method
++    /// @unit 1 = DSCR, 2 = leverage
++    input sizing_method_1 = [1]
++
++    /// @label Senior debt commitment
++    /// @unit $ 000s
++    input commitment_1 = [260000]
++
++    /// @label Construction period margin
++    /// @unit %
++    input constprd_mrgn_1 = [0.025]
++
++    /// @label Reference rate
++    /// @unit %
++    input reference_rate_1 = [0.02]
++
++    /// @label Day count basis
++    /// @unit days
++    input day_count_basis_1 = [360]
++
++    /// @label Commitment fee rate
++    /// @unit %
++    input commitment_fee_rt_1 = [0.00875]
++
++    /// @label Upfront fee rate
++    /// @unit %
++    input upfront_fee_rt_1 = [0.01]
++
++  ## h_debt_capacity_assumptions: Debt capacity assumptions
++
++    /// @label Target DSCR
++    /// @unit x
++    input target_dscr_1 = [1.4]
++
++    /// @label Repayment period margin
++    /// @unit %
++    input rpmt_prd_mrgn_1 = [0.02]
++
++    /// @label Loan life
++    /// @unit years
++    input loan_life_1 = [18]
++
++    /// @label Include PWA revenue in CFADS for debt sizing
++    /// @unit 1 = include, 0 = exclude
++    input include_pwa_rev_cfads_sizing_1 = [0]
++
++
++# h_accounting: ACCOUNTING
++
++  ## h_depreciation: Depreciation
++
++    /// @label Useful life of asset
++    /// @unit years
++    input useful_life_ast_1 = [25]
++
++
++# h_mdl_technical_inputs_not_chg: MODEL TECHNICAL INPUTS - DO NOT CHANGE
++
++  /// @label  Model track tolerance level 
++  input model_track_tolerance_level = [0.001]
++
++  /// @label Model check tolerance level
++  /// @unit tolerance
++  input chk_tolerance_level = [0.001]
++
++  /// @label Months in year
++  /// @unit months
++  input months_in_year = [12]
++
++  /// @label  Days in year
++  input days_in_year = [365]
++
++  /// @label Hours in day
++  /// @unit hours
++  input hours_in_day = [24]
++
++  /// @label Number of periods in a year
++  /// @unit periods
++  input num_prds_yr = [4]
++
++  /// @label  Standard Monetary Unit
++  input standard_monetary_unit = [$ 000s]
++
++  /// @label  US$c / US$ 
++  input usc__us = [100]
++
++  /// @label  GWh to KWh conversion 
++  input gwh_to_kwh_conversion = [1000000]
++
++  /// @label Units in a thousand
++  /// @unit units
++  input units_thousand = [1000]
++
++  /// @label Small negative value for IRR
++  /// @unit $ 000s
++  input small_negative_val_irr = [-1e-9]
++
++  ## h_timeline_label: Timeline label
++
++    /// @label Pre-forecast period
++    /// @unit label
++    input 1098 = [Pre-fcst]
++
++    /// @label Financial Close
++    /// @unit label
++    input 1099 = [Fin Close]
++
++    /// @label Construction
++    /// @unit label
++    input 1100 = [Construction]
++
++    /// @label Operations
++    /// @unit label
++    input 1101 = [Operations]
++
++    /// @label Post ops
++    /// @unit label
++    input 1102 = [Post ops]
++
++    /// @label Input row template for relocation macro
++    /// @unit unit
++    input input_row_template_relocation_macro_1 = [0]
+\ No newline at end of file
+
+===================================================================
+--- a/src/InpS.rhub	
++++ b/src/InpS.rhub	
+@@ -0,0 +1,11 @@
++// HYBRID TIMELINE: MONTHLY (PERIODS 1-47) [2026-2029], then QUARTERLY (PERIODS 48-182) [2029-2063]
++
++# h_epc_profile: EPC profile
++
++  /// @label Base EPC cost profile
++  /// @unit %
++  calc[n] cst = {
++[:7] = [Input cells]
++[7:48] = 90%/41
++[48:] = [Input cells]
++}
+\ No newline at end of file
+
+===================================================================
+--- a/src/Metrics.rhub	
++++ b/src/Metrics.rhub	
+@@ -0,0 +1,82 @@
++// HYBRID TIMELINE: MONTHLY (PERIODS 1-47) [2026-2029], then QUARTERLY (PERIODS 48-182) [2029-2063]
++
++# h_avg_cst_debt: AVERAGE COST OF DEBT
++
++  ## h_senior_cashflows_dur_const: Senior debt cashflows during construction
++
++    /// @label Senior debt cashflows DC
++    /// @unit $ 000s
++    calc[n] dc = -1*{{senior_debt_drwdn[n]}}+{{hfinancingcosts.pos[n]}}+{{flag[n]}}*{{small_negative_val_irr}}
++
++  ## h_senior_svc: Senior debt service
++
++    /// @label Senior debt service
++    /// @unit $ 000s
++    calc[n] senior_debt_svc = {{hsculptedprincipalrpmt.pos[n]}}+{{hrpmtprdint.pos[n]}}
++
++  ## h_avg_cst_debt_1: Average cost of debt
++
++    /// @label Senior debt total cashflows
++    /// @unit $ 000s
++    calc[n] senior_tot_cashflows = {{dc[n]}}+{{senior_debt_svc[n]}}
++
++    /// @label Average cost of debt
++    /// @unit %
++    calc avg_cst_debt = XIRR({{senior_tot_cashflows[:]}},{{end[:]}})
++
++
++# h_debt_svc_cover_rt: DEBT SERVICE COVER RATIO
++
++  ## h_n_3_mo_historic_dscr: 3 month historic DSCR
++
++    /// @label 3 month historic DSCR
++    /// @unit x
++    calc[n] n_3_mo_historic_dscr = IF({{senior_debt_ln_life_flag[n]}}=1,{{hcfstatement.cashflow_avail_senior_debt[n]}}/{{senior_debt_svc[n]}},"na")
++
++    /// @label Minimum historic 3 month DSCR
++    /// @unit x
++    calc min = MINIFS({{n_3_mo_historic_dscr[:]}},{{n_3_mo_historic_dscr[:]}},">0")
++
++    /// @label Average historic 3 month DSCR
++    /// @unit x
++    calc avg = AVERAGEIFS({{n_3_mo_historic_dscr[:]}},{{senior_debt_ln_life_flag[:]}},1)
++
++
++# h_llcr: LLCR
++
++  ## h_cfads_over_senior_debt_term: CFADS over senior debt term
++
++    /// @label CFADS restricted to senior debt term
++    /// @unit $ 000s
++    calc[n] restricted = {{cashflow_avail_senior_debt_2[n]}}*{{senior_debt_ln_life_flag[n]}}
++
++  ## h_pv_of_cfads: PV of CFADS
++
++    /// @label Rolling PV of CFADS over senior debt term
++    /// @unit $ 000s
++    calc[n] rolling_over_senior_debt_term = ({{restricted[n+1]}}+{{rolling_over_senior_debt_term[n+1]}})/(1+{{prd_disc_rt[n+1]}})
++
++  ## h_llcr_ratio: LLCR ratio
++
++    /// @label Rolling LLCR
++    /// @unit x
++    calc[n] rolling_llcr = IF({{llcr_date_flag[n]}}=1,{{rolling_over_senior_debt_term[n]}}/{{bal[n]}},"na")
++
++    /// @label Minimum LLCR
++    /// @unit x
++    calc minimum_llcr = MINIFS({{rolling_llcr[:]}},{{rolling_llcr[:]}},">0")
++
++
++# h_equity_irr: EQUITY IRR
++
++  /// @label Blended returns to equity
++  /// @unit $ 000s
++  calc[n] blended_returns = SUM(§{{pd_pos[n]}}, {{shcap_redemption_pos[n]}}§)
++
++  /// @label Equity total cashflows for IRR
++  /// @unit $ 000s
++  calc[n] tot_cashflows = {{calc[n]}}+{{blended_returns[n]}}
++
++  /// @label Blended equity IRR
++  /// @unit %
++  calc blended = XIRR({{tot_cashflows[:]}},{{end[:]}})
+\ No newline at end of file
+
+===================================================================
+--- a/src/NCA.rhub	
++++ b/src/NCA.rhub	
+@@ -0,0 +1,33 @@
++// HYBRID TIMELINE: MONTHLY (PERIODS 1-47) [2026-2029], then QUARTERLY (PERIODS 48-182) [2029-2063]
++
++# h_capitalized_financing_cst: CAPITALIZED FINANCING COSTS
++
++  /// @label Total capitalized financing costs
++  /// @unit $ 000s
++  calc hcapitalizedfinancingcst.tot = SUM({{hfinancingcosts.pos[:]}})
++
++
++# h_depr_fixed_ast: DEPRECIATION OF FIXED ASSET
++
++  /// @label Total asset cost
++  /// @unit $ 000s
++  calc tot_cst = {{sum_pos}}+{{hcapitalizedfinancingcst.tot}}
++
++  /// @label Fixed asset depreciation POS
++  /// @unit $ 000s
++  calc[n] hdeprfixedast.pos = {{tot_cst}}/{{useful_life_ast_1}}/{{num_prds_yr}}*{{useful_life_ast_flag[n]}}
++
++  /// @label Fixed asset depreciation
++  /// @unit $ 000s
++  calc[n] fixed_ast_depr = -1*{{hdeprfixedast.pos[n]}}
++
++
++# h_fixed_ast_bal: FIXED ASSET BALANCE
++
++  /// @label Fixed asset balance BEG
++  /// @unit $ 000s
++  calc[n] hfixedastbal.beg = {{fixed_ast_bal[n-1]}}
++
++  /// @label Fixed asset balance
++  /// @unit $ 000s
++  calc[n] fixed_ast_bal = {{hfixedastbal.beg[n]}}+{{pos[n]}}+{{hfinancingcosts.pos[n]}}-{{hdeprfixedast.pos[n]}}
+\ No newline at end of file
+
+===================================================================
+--- a/src/Ops.rhub	
++++ b/src/Ops.rhub	
+@@ -0,0 +1,238 @@
++// HYBRID TIMELINE: MONTHLY (PERIODS 1-47) [2026-2029], then QUARTERLY (PERIODS 48-182) [2029-2063]
++
++# h_ramp_up: RAMP-UP
++
++  /// @label Ramp-up start month
++  /// @unit month
++  calc strt_mo = ({{ramp_up_strt_qtr_const_1}}-1)*{{length_op_prd}}+1
++
++  /// @label Ramp-up duration in months
++  /// @unit months
++  calc duration_mos = {{ramp_up_duration_1}}*{{length_op_prd}}
++
++  /// @label Ramp-up factor
++  /// @unit factor
++  calc[n] hrampup.fct = MIN(MAX(({{const_qtr_counter[n]}}-{{strt_mo}}+1)/{{duration_mos}},0),1)*MIN({{hconstprdflag.constprd[n]}}+{{op_prd_flag[n]}},1)
++
++
++# h_generation: GENERATION
++
++  /// @label Hours in period
++  /// @unit hours
++  calc[n] hours_in_period = {{days_in_period[n]}}*{{hours_in_day}}
++
++  /// @label Net generation
++  /// @unit MWh
++  calc[n] net_generation = {{plnt_net_capacity_1}}*{{plnt_avail_1}}*{{hours_in_period[n]}}*{{hrampup.fct[n]}}
++
++  /// @label Waste throughput
++  /// @unit tonnes
++  calc[n] wstthrpt = {{plnt_thrpt_1}}*{{plnt_avail_1}}*{{hours_in_period[n]}}*{{hrampup.fct[n]}}
++
++
++# h_revenue: REVENUE
++
++  ## h_gf: Gate fee revenue
++
++    /// @label Gate fee revenue
++    /// @unit $ 000s
++    calc[n] gf = {{wstthrpt[n]}}*{{gf_rt_real_1}}*{{fct[n]}}/{{units_thousand}}
++
++  ## h_grdsls: Grid sales revenue
++
++    /// @label Gross grid sales revenue
++    /// @unit $ 000s
++    calc[n] gr_grdsls = {{net_generation[n]}}*{{grdsls_rt_real_1}}*{{fct[n]}}/{{units_thousand}}
++
++    /// @label PPA cost
++    /// @unit $ 000s
++    calc[n] ppa_cost = {{gr_grdsls[n]}}*{{ppa_cst_pct_1}}
++
++    /// @label Net grid sales revenue
++    /// @unit $ 000s
++    calc[n] net_grdsls = {{gr_grdsls[n]}}-{{ppa_cost[n]}}
++
++  ## h_embbnft: Embedded benefits revenue
++
++    /// @label Embedded benefits revenue
++    /// @unit $ 000s
++    calc[n] embbnft = {{net_generation[n]}}*{{embbnft_rt_real_1}}*{{fct[n]}}/{{units_thousand}}
++
++  ## h_recmtl: Recovered materials revenue
++
++    /// @label Recovered materials revenue
++    /// @unit $ 000s
++    calc[n] recmtl = {{wstthrpt[n]}}*{{recovery_rate_1}}*{{recmtl_rt_real_1}}*{{fct[n]}}/{{units_thousand}}
++
++  ## h_pwa_revenue: PWA revenue
++
++    /// @label PWA agreed generation per period
++    /// @unit MWh
++    calc[n] agreed_generation_prd = {{agreed_ann_generation_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}
++
++    /// @label PWA generation sold
++    /// @unit MWh
++    calc[n] generation_sold = MIN({{agreed_generation_prd[n]}},{{net_generation[n]}})*{{op_prd_flag[n]}}*{{pwa_term_flag[n]}}*{{switch_0_off_1}}
++
++    /// @label PWA revenue
++    /// @unit $ 000s
++    calc[n] pwa_revenue = {{generation_sold[n]}}*{{prc_uplft_real_1}}*{{fct[n]}}/{{units_thousand}}
++
++  ## h_total_revenue: Total revenue
++
++    /// @label Revenue
++    /// @unit $ 000s
++    calc[n] revenue = SUM(§{{gf[n]}}, {{net_grdsls[n]}}, {{embbnft[n]}}, {{recmtl[n]}}, {{pwa_revenue[n]}}§)
++
++
++# h_direct_costs: DIRECT COSTS
++
++  ## h_apcres_disposal: APC residue disposal
++
++    /// @label APC residue cost
++    /// @unit $ 000s
++    calc[n] apcres_cst = {{wstthrpt[n]}}*{{apcres_rt_1}}*{{apcres_cntrprc_real_1}}*{{fct[n]}}/{{units_thousand}}
++
++  ## h_inactash_disposal: Inactive ash disposal
++
++    /// @label Inactive ash cost
++    /// @unit $ 000s
++    calc[n] inactash_cst = {{wstthrpt[n]}}*{{inactash_rt_1}}*{{inactash_cntrprc_real_1}}*{{fct[n]}}/{{units_thousand}}
++
++  ## h_o_m_fee: O&M fee
++
++    /// @label O&M fee
++    /// @unit $ 000s
++    calc[n] o_m_fee = {{o_m_fee_qtr_1}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++  ## h_reimbcst: Reimbursable costs
++
++    /// @label Reimbursable costs (incl. EPC markup)
++    /// @unit $ 000s
++    calc[n] reimbcst_incl_epc_markup = {{reimbcst_qtr_1}}*(1+{{epc_markup_reimbursables_1}})*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++  ## h_cntrdcnsm: Contracted consumables
++
++    /// @label Contracted consumables
++    /// @unit $ 000s
++    calc[n] cntrdcnsm = {{cntrdcnsm_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++  ## h_tot_dircst: Total direct costs
++
++    /// @label Direct costs
++    /// @unit $ 000s
++    calc[n] direct_costs = SUM(§{{apcres_cst[n]}}, {{inactash_cst[n]}}, {{o_m_fee[n]}}, {{reimbcst_incl_epc_markup[n]}}, {{cntrdcnsm[n]}}§)
++
++
++# h_overheads: OVERHEADS
++
++  ## h_overhead_items: Overhead items
++
++    /// @label Rates
++    /// @unit $ 000s
++    calc[n] rates = {{hoverheadassumptions.rates_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++    /// @label MSA
++    /// @unit $ 000s
++    calc[n] msa = {{hoverheadassumptions.msa_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++    /// @label Insurance
++    /// @unit $ 000s
++    calc[n] insurance = {{hoverheadassumptions.insurance_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++    /// @label Contingency
++    /// @unit $ 000s
++    calc[n] contingency = {{hoverheadassumptions.contingency_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++    /// @label Rent
++    /// @unit $ 000s
++    calc[n] rent = {{hoverheadassumptions.rent_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++    /// @label Legals and professional
++    /// @unit $ 000s
++    calc[n] legals_professional = {{hoverheadassumptions.legals_professional_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++    /// @label Water costs
++    /// @unit $ 000s
++    calc[n] water_costs = {{hoverheadassumptions.water_costs_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++    /// @label Fuel testing
++    /// @unit $ 000s
++    calc[n] fuel_testing = {{hoverheadassumptions.fuel_testing_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++    /// @label EA permit fee
++    /// @unit $ 000s
++    calc[n] ea_permit_fee = {{hoverheadassumptions.ea_permit_fee_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++    /// @label Annual audit
++    /// @unit $ 000s
++    calc[n] annual_audit = {{hoverheadassumptions.annual_audit_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++    /// @label Opex contingency
++    /// @unit $ 000s
++    calc[n] opex_contg = {{hoverheadassumptions.opex_contg_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++    /// @label Rent for surface water drainage
++    /// @unit $ 000s
++    calc[n] rnt_surface_water_drainage = {{hoverheadassumptions.rnt_surface_water_drainage_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++    /// @label Telephones/bank charges
++    /// @unit $ 000s
++    calc[n] telephones_bnkchrg = {{hoverheadassumptions.telephones_bnkchrg_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++    /// @label Bank charges
++    /// @unit $ 000s
++    calc[n] bank_charges = {{hoverheadassumptions.bank_charges_1}}/{{num_prds_yr}}*{{mos_mdl_prd[n]}}/{{length_op_prd}}*{{fct[n]}}*{{op_prd_flag[n]}}
++
++  ## h_total_overheads: Total overheads
++
++    /// @label Overheads
++    /// @unit $ 000s
++    calc[n] overheads = SUM(§{{rates[n]}}, {{msa[n]}}, {{insurance[n]}}, {{contingency[n]}}, {{rent[n]}}, {{legals_professional[n]}}, {{water_costs[n]}}, {{fuel_testing[n]}}, {{ea_permit_fee[n]}}, {{annual_audit[n]}}, {{opex_contg[n]}}, {{rnt_surface_water_drainage[n]}}, {{telephones_bnkchrg[n]}}, {{bank_charges[n]}}§)
++
++
++# h_tot_op_expd: TOTAL OPERATING EXPENDITURE
++
++  /// @label Total operating expenditure POS
++  /// @unit $ 000s
++  calc[n] htotopexpd.pos = {{direct_costs[n]}}+{{overheads[n]}}
++
++  /// @label Total operating expenditure
++  /// @unit $ 000s
++  calc[n] tot_op_expd = -1*{{htotopexpd.pos[n]}}
++
++
++# h_working_capital: WORKING CAPITAL
++
++  ## h_ar: Accounts receivable
++
++    /// @label Accounts receivable balance
++    /// @unit $ 000s
++    calc[n] ar_bal = {{revenue[n]}}*{{ar_lag_2}}/{{mos_mdl_prd[n]}}
++
++    /// @label Movement in accounts receivable
++    /// @unit $ 000s
++    calc[n] movement_ar = {{ar_bal[n]}}-{{ar_bal[n-1]}}
++
++  ## h_ap: Accounts payable
++
++    /// @label Accounts payable balance
++    /// @unit $ 000s
++    calc[n] ap_bal = {{htotopexpd.pos[n]}}*{{ap_lag_2}}/{{mos_mdl_prd[n]}}
++
++    /// @label Movement in accounts payable
++    /// @unit $ 000s
++    calc[n] movement_ap = {{ap_bal[n]}}-{{ap_bal[n-1]}}
++
++  ## h_net_movement: Net working capital movement
++
++    /// @label Net working capital movement
++    /// @unit $ 000s
++    calc[n] net_working_cap_movement = -{{movement_ar[n]}}+{{movement_ap[n]}}
++
++
++# h_net_rev_dur_const: NET REVENUE DURING CONSTRUCTION
++
++  /// @label Operating cashflow during construction
++  /// @unit $ 000s
++  calc[n] op_cashflow = {{hcfstatement.op_cashflow[n]}}*{{hconstprdflag.constprd[n]}}
+\ No newline at end of file
+
+===================================================================
+--- a/src/S&U.rhub	
++++ b/src/S&U.rhub	
+@@ -0,0 +1,25 @@
++// HYBRID TIMELINE: MONTHLY (PERIODS 1-47) [2026-2029], then QUARTERLY (PERIODS 48-182) [2029-2063]
++
++# h_source_of_cash: SOURCE OF CASH
++
++  /// @label Sources of cash
++  /// @unit $ 000s
++  calc[n] sources_of_cash = SUM(§{{drwdn_dur_const[n]}}, {{op_cashflow[n]}}, {{senior_debt_drwdn[n]}}§)
++
++
++# h_uses_of_cash: USES OF CASH
++
++  /// @label Uses of cash
++  /// @unit $ 000s
++  calc[n] uses_of_cash = SUM(§{{epc_base_cost[n]}}, {{epc_contingency[n]}}, {{spv_cst_dur_const[n]}}, {{hinsurance.cst[n]}}, {{devcst[n]}}, {{development_fee[n]}}, {{o_m_mob[n]}}, {{pwa_capex[n]}}, {{upfront_fee[n]}}, {{commitment_fee[n]}}, {{int_dur_const[n]}}§)
++
++  /// @label Sources and uses check
++  /// @unit check
++  calc summ_sources_chk = IF(SUM({{sources_chk[:]}})<>0,1,0)
++
++  /// @label Sources and uses check
++  /// @unit check
++  calc[n] sources_chk = IF(ABS({{sources_of_cash[n]}}-{{uses_of_cash[n]}})>{{CHK_TOL[]}},1,0)
++
++  /// @label Sources and uses difference
++  calc[n] sources_difference = {{sources_of_cash[n]}}-{{uses_of_cash[n]}}
+\ No newline at end of file
+
+===================================================================
+--- a/src/Solve.rhub	
++++ b/src/Solve.rhub	
+@@ -0,0 +1,46 @@
++// HYBRID TIMELINE: MONTHLY (PERIODS 1-47) [2026-2029], then QUARTERLY (PERIODS 48-182) [2029-2063]
++
++# h_calc_line_items: CALC LINE ITEMS
++
++  /// @label Cashflow available for senior debt
++  /// @unit $ 000s
++  calc[n] cashflow_avail_senior_debt = {{hcfstatement.cashflow_avail_senior_debt[n]}}
++
++
++# h_paste_line_items: PASTE LINE ITEMS
++
++  /// @label Cashflow available for senior debt - paste
++  /// @unit $ 000s
++  calc[n] cashflow_avail_senior_debt_2 = [Input cells]
++
++  /// @label Cashflow available for senior debt - paste
++  /// @unit $ 000s
++  calc[n] cashflow_avail_senior_debt_1 = [Input cells]
++
++  /// @label Project costs to be financed - paste
++  /// @unit $ 000s
++  calc[n] prj_cst_financed = [Input cells]
++
++
++# h_checks: CHECKS
++
++  calc[n] Solve!F44 = {
++[0] = IF(SUM({{cashflow_avail_senior_debt_chk_2[:]}})>{{CHK_TOL[]}},1,0)
++[1] = IF(SUM({{prj_cst_financed_chk[:]}})>{{CHK_TOL[]}},1,0)
++}
++
++  /// @label Cashflow available for senior debt - check
++  /// @unit check
++  calc[n] cashflow_avail_senior_debt_chk_2 = ABS({{cashflow_avail_senior_debt[n]}}-{{cashflow_avail_senior_debt_2[n]}})
++
++  /// @label Cashflow available for senior debt - check
++  /// @unit check
++  calc[n] cashflow_avail_senior_debt_chk_1 = ABS({{cashflow_avail_senior_debt[n]}}-{{cashflow_avail_senior_debt_1[n]}})
++
++  /// @label Project costs to be financed - check
++  /// @unit check
++  calc[n] prj_cst_financed_chk = ABS({{financed[n]}}-{{prj_cst_financed[n]}})
++
++  /// @label Master solve check
++  /// @unit check
++  calc summ_Solve!F44 = SUM({{Solve!F44[:]}})
+\ No newline at end of file
+
+===================================================================
+--- a/src/Tax.rhub	
++++ b/src/Tax.rhub	
+@@ -0,0 +1,1 @@
++// HYBRID TIMELINE: MONTHLY (PERIODS 1-47) [2026-2029], then QUARTERLY (PERIODS 48-182) [2029-2063]
+\ No newline at end of file
+
+===================================================================
+--- a/src/Time.rhub	
++++ b/src/Time.rhub	
+@@ -0,0 +1,223 @@
++// HYBRID TIMELINE: MONTHLY (PERIODS 1-47) [2026-2029], then QUARTERLY (PERIODS 48-182) [2029-2063]
++
++# h_time_ruler: TIME RULER
++
++  ## h_frst_mdl_column: First model column
++
++    /// @label Model column counter
++    /// @unit counter
++    calc[n] counter = {{counter[n-1]}}+1
++
++    /// @label Model column total
++    /// @unit columns
++    calc tot = MAX({{counter[:]}})
++
++    /// @label First model column flag
++    /// @unit flag
++    calc[n] flag = IF({{counter[n]}}=1,1,0)
++
++  ## h_mos_mdl_prd: Months per model period
++
++    /// @label Number of monthly periods
++    /// @unit months
++    calc num_mo_prds = ROUND(YEARFRAC(EOMONTH({{frst_dt_time_rulers_1}},-1)+1,EOMONTH({{constprd_dt}},0))*{{months_in_year}},0)
++
++    /// @label Monthly period flag
++    /// @unit flag
++    calc[n] mo_flag = IF({{num_mo_prds}}>={{counter[n]}},1,0)
++
++    /// @label Primary timeline period flag
++    /// @unit flag
++    calc[n] primary_tmln_flag = 1-{{mo_flag[n]}}
++
++    /// @label Months per model period
++    /// @unit months
++    calc[n] mos_mdl_prd = ({{mo_flag[n]}}*1)+{{length_op_prd}}*{{primary_tmln_flag[n]}}
++
++  ## h_mdl_prd_strtdt: Model period start date
++
++    /// @label Model period beginning
++    /// @unit date
++    calc[n] beg = IF({{flag[n]}}=1,{{frst_dt_time_rulers_1}},EDATE({{beg[n-1]}},{{mos_mdl_prd[n-1]}}))
++
++  ## h_mdl_prd_enddt: Model period end date
++
++    /// @label Model period ending
++    /// @unit date
++    calc[n] end = EOMONTH({{beg[n]}},{{mos_mdl_prd[n]}}-1)
++
++
++# h_flags: FLAGS
++
++  ## h_fin_close_dt_flag: Financial close date flag
++
++    /// @label Financial close date flag
++    /// @unit flag
++    calc[n] fin_close_dt_flag = IF(AND({{end[n-1]}}<{{fin_close_dt_2}},{{end[n]}}>={{fin_close_dt_2}}),1,0)
++
++  ## h_frst_constprd_flag: First construction period flag
++
++    /// @label First construction period flag
++    /// @unit flag
++    calc[n] constprd = {{fin_close_dt_flag[n-1]}}
++
++  ## h_end_constprd_flag: End of construction period flag
++
++    /// @label End of construction period date
++    /// @unit date
++    calc constprd_dt = EOMONTH({{fin_close_dt_2}},{{constprd_length_2}})
++
++    /// @label End of construction period flag
++    /// @unit flag
++    calc[n] hendconstprdflag.constprd = IF(AND({{end[n-1]}}<{{constprd_dt}},{{end[n]}}>={{constprd_dt}}),1,0)
++
++  ## h_constprd_flag: Construction period flag
++
++    /// @label Construction period flag
++    /// @unit flag
++    calc[n] hconstprdflag.constprd = {{hconstprdflag.constprd[n-1]}}+{{constprd[n]}}-{{hendconstprdflag.constprd[n-1]}}
++
++  ## h_frst_op_prd_flag: First operating period flag
++
++    /// @label First operating period flag
++    /// @unit flag
++    calc[n] frst_op_prd_flag = {{hendconstprdflag.constprd[n-1]}}
++
++  ## h_lst_op_prd_flag: Last operating period flag
++
++    /// @label End of operating period
++    /// @unit date
++    calc hlstopprdflag.end = EOMONTH({{constprd_dt}},(({{length_of_ppa}}+{{cntr_extension}})*{{months_in_year}}))
++
++    /// @label Last operating period flag 
++    /// @unit flag
++    calc[n] lst_op_prd_flag = IF({{end[n]}}={{hlstopprdflag.end}},1,0)
++
++  ## h_op_prd_flag: Operating period flag
++
++    /// @label Operating period flag
++    /// @unit flag
++    calc[n] op_prd_flag = {{op_prd_flag[n-1]}}+{{frst_op_prd_flag[n]}}-{{lst_op_prd_flag[n-1]}}
++
++  ## h_frst_post_op_prd_flag: First post operating period flag
++
++    /// @label First post operating period flag
++    calc[n] frst_post_op_prd_flag = {{lst_op_prd_flag[n-1]}}
++
++  ## h_senior_debt_ln_life_flag: Senior debt loan life flag
++
++    /// @label End of senior debt loan life date
++    /// @unit date
++    calc end_dt = EOMONTH({{constprd_dt}},({{loan_life_1}}*{{months_in_year}}))
++
++    /// @label End of senior debt loan life flag
++    /// @unit flag
++    calc[n] hseniordebtlnlifeflag.end = IF({{end[n]}}={{end_dt}},1,0)
++
++    /// @label Senior debt loan life flag
++    /// @unit flag
++    calc[n] senior_debt_ln_life_flag = {{senior_debt_ln_life_flag[n-1]}}+{{frst_op_prd_flag[n]}}-{{hseniordebtlnlifeflag.end[n-1]}}
++
++  ## h_llcr_date_flag: LLCR date flag
++
++    /// @label LLCR date flag
++    /// @unit flag
++    calc[n] llcr_date_flag = {{senior_debt_ln_life_flag[n+1]}}
++
++  ## h_useful_life_ast_flag: Useful life of asset flag
++
++    /// @label End of useful life of asset
++    /// @unit date
++    calc end_1 = EOMONTH({{constprd_dt}},({{useful_life_ast_1}}*{{months_in_year}}))
++
++    /// @label End of useful life of asset flag
++    /// @unit flag
++    calc[n] end_2 = IF({{end[n]}}={{end_1}},1,0)
++
++    /// @label Useful life of asset flag
++    /// @unit flag
++    calc[n] useful_life_ast_flag = {{useful_life_ast_flag[n-1]}}+{{frst_op_prd_flag[n]}}-{{end_2[n-1]}}
++
++  ## h_pwa_term_flag: PWA term flag
++
++    /// @label End of PWA term date
++    /// @unit date
++    calc hpwatermflag.end_dt = EOMONTH({{constprd_dt}},({{pwa_term_1}}*{{months_in_year}}))
++
++    /// @label End of PWA term flag
++    /// @unit flag
++    calc[n] hpwatermflag.end = IF({{end[n]}}={{hpwatermflag.end_dt}},1,0)
++
++    /// @label PWA term flag
++    /// @unit flag
++    calc[n] pwa_term_flag = {{pwa_term_flag[n-1]}}+{{frst_op_prd_flag[n]}}-{{hpwatermflag.end[n-1]}}
++
++  ## h_lst_12_mos_const_flag: Last 12 months of construction flag
++
++    /// @label Start of last 12 months of construction date
++    /// @unit date
++    calc strt_dt = EDATE({{constprd_dt}},-1*{{months_in_year}})
++
++    /// @label Last 12 months of construction flag
++    /// @unit flag
++    calc[n] lst_12_mos_const_flag = IF(AND({{end[n]}}>{{strt_dt}},{{end[n]}}<={{constprd_dt}}),1,0)
++
++  ## h_escalation_prd_yr_end_flag: Escalation period year end flag
++
++    /// @label Escalation year end month flag
++    calc[n] mo = IF(MONTH({{end[n]}})={{escalation_prd_end_mo}},1,0)
++
++  ## h_contract_year: Contract year
++
++    /// @label Contract year end month
++    /// @unit month
++    calc end_mo = MONTH({{constprd_dt}})
++
++    /// @label End of financial year flag
++    calc[n] end_fin_flag = IF(MONTH({{end[n]}})={{fin_yr_end_mo_num}},1,0)
++
++    /// @label Financial year end applicable to period
++    /// @unit date
++    calc[n] fin_end_applicable_prd = IF({{flag[n]}}=1,{{fin_yr_enddt_frst_mdl_prd_1}},IF({{end_fin_flag[n-1]}}=1,EOMONTH({{fin_end_applicable_prd[n-1]}},12),{{fin_end_applicable_prd[n-1]}}))
++
++    /// @label Financial year
++    /// @unit year #
++    calc[n] financial_year = YEAR({{fin_end_applicable_prd[n]}})
++
++  ## h_timeline_label_1: Timeline label
++
++    /// @label Timeline label counter
++    /// @unit counter
++    calc[n] htimelinelabel1.counter = {{htimelinelabel1.counter[n-1]}}+MAX(§{{flag[n]}}, {{fin_close_dt_flag[n]}}, {{constprd[n]}}, {{frst_op_prd_flag[n]}}, {{frst_post_op_prd_flag[n]}}§)
++
++
++# h_counters_prd_numbers: COUNTERS / PERIOD NUMBERS
++
++  ## h_period_number: Period number
++
++    /// @label Contract period number
++    calc[n] cntr = {{cntr[n-1]}}+{{op_prd_flag[n]}}
++
++    /// @label Contract period quarter
++    /// @unit counter
++    calc[n] cntr_qtr = IF({{cntr_qtr[n-1]}}={{num_prds_yr}},1,{{cntr_qtr[n-1]}}+1)*{{op_prd_flag[n]}}
++
++  ## h_cntr_yr_num: Contract year number
++
++    /// @label Contract year number
++    /// @unit counter
++    calc[n] cntr_yr_num = ({{cntr_yr_num[n-1]}}+{{end_fin_flag[n-1]}})*{{op_prd_flag[n]}}
++
++
++# h_const_qtr_counter: CONSTRUCTION QUARTER COUNTER
++
++  /// @label Construction quarter counter
++  /// @unit counter
++  calc[n] const_qtr_counter = {{const_qtr_counter[n-1]}}+{{hconstprdflag.constprd[n]}}
++
++
++# h_days_in_period: DAYS IN PERIOD
++
++  /// @label Days in period
++  /// @unit days
++  calc[n] days_in_period = {{end[n]}}-{{beg[n]}}+1
+\ No newline at end of file
